@@ -12,13 +12,14 @@ page files, not here.
 - [Controller Groups](pages/controller-groups.md) — per-controller responsibilities (split from Controllers and Routing)
 - [Views and Frontend](pages/views-and-frontend.md) — HAML templating, Stimulus/Turbo, styling, and the Markdown editor UI
 - [Configuration](pages/configuration.md) — Rails env vars, initializers, and per-environment settings
-- [JavaScript and CSS Asset Pipeline](pages/javascript-asset-pipeline.md) — JS entry point, Stimulus controller registry, MDB/Turbo lifecycle, image upload flow
-- [E2E Scenario Design](pages/e2e-scenario-design.md) — serial stories with `AS x-y` steps, saved login states under live rate limits, Tokyo-date-based events, browser-error detection
+- [JavaScript and CSS Asset Pipeline](pages/javascript-asset-pipeline.md) — JS entry point, MDB/Turbo lifecycle, CSS pipeline, image upload flow
+- [Stimulus Controllers](pages/stimulus-controllers.md) — controller list and explicit registration in `controllers/index.js`
+- [E2E Scenario Design](pages/e2e-scenario-design.md) — screen and scenario list, main-journey serial stories with `AS x-y` steps, saved login states under live rate limits, Tokyo-date-based events, browser-error detection
 
 ## decision
 - [Project Origin](pages/project-origin.md) — fork of nanonanomachine/radvent and what was added
 - [User Boards & Multi-Event Support](pages/user-boards-feature.md) — design spec for user-created boards, board-type access rules, and the object-level permission interface
-- [EasyMDE Editor Migration](pages/easymde-editor-migration.md) — planned removal of the custom preview pane/help modal/file-select UI in favor of EasyMDE's built-ins
+- [EasyMDE Editor Migration](pages/easymde-editor-migration.md) — replacing the custom preview pane/help modal/file-select UI with EasyMDE's built-ins, and the editor's current configuration
 - [Toolbar Image Upload — UX and Access Control](pages/image-upload-toolbar-button.md) — spinner/disable UX, edit-permission upload gate, and the original lack of view-time access control (superseded by feature 010 for new images)
 - [Protected Image Serving (Board Image Access Control)](pages/protected-image-serving.md) — new images stored outside `public/`, served via an authorized endpoint with one uniform 404; legacy images left public
 - [Board Visibility on Show Pages](pages/show-page-visibility.md) — calendar/article/slot `show` actions apply `visible?` before `find_board`; one 404 for calendar/article (slot page later author-gated)

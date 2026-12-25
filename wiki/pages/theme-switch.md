@@ -58,7 +58,7 @@ avoidance) (S015).
 
 A new Stimulus controller, `theme_controller.js`, handles the `change` event
 on the theme picker — see
-[JavaScript and CSS Asset Pipeline](./javascript-asset-pipeline.md) (S015):
+[Stimulus Controllers](./stimulus-controllers.md) (S015):
 1. Writes `document.documentElement.dataset.theme` immediately (UI updates
    with no server round-trip).
 2. `fetch`-PATCHes `/theme` with the CSRF token.

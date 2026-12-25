@@ -52,6 +52,11 @@ Sources are immutable inputs — the wiki never edits them.
 | S045 | docs/adr/0015-article-search-with-like-and-ruby-side-readability.md | file | 2026-11-13 | 2026-11-13 | article-search.md |
 | S046 | specs/027-my-page-settings-tab-first/research.md | feature-artifact | 2026-11-13 | 2026-11-13 | my-posts-listing.md |
 | S047 | docs/adr/0016-public-author-page-and-shared-readability.md | file | 2026-12-25 | 2026-12-25 | author-page.md, article-search.md, controller-groups.md |
+| S048 | specs/031-author-articles-page/research.md | feature-artifact | 2026-12-25 | 2026-12-25 | author-page.md, article-search.md, controller-groups.md, controllers-and-routing.md |
+| S049 | specs/031-author-articles-page/plan.md (decision sections) | feature-artifact | 2026-12-25 | 2026-12-25 | author-page.md, controller-groups.md |
+| S050 | app/javascript/controllers/index.js | file | 2026-12-25 | 2026-12-25 | stimulus-controllers.md, javascript-asset-pipeline.md |
+| S051 | app/javascript/controllers/editor_controller.js | file | 2026-12-25 | 2026-12-25 | javascript-asset-pipeline.md, easymde-editor-migration.md, views-and-frontend.md, stimulus-controllers.md |
+| S052 | docs/e2e-scenarios.md | file | 2026-12-25 | 2026-12-25 | e2e-scenario-design.md, e2e-testing.md |
 
 Note: domain-model.md exceeded the 600-word split threshold after S015's
 update; its Authorization section was split into authorization.md (S002,
@@ -68,3 +73,8 @@ devise-views-format-conversion.md (S017 — no new source).
 Note: controllers-and-routing.md exceeded the 600-word split threshold; its
 "Controller groups" table was split into controller-groups.md (S004, S015,
 S019, S023, S026, S028 — no new source).
+
+Note: javascript-asset-pipeline.md would have exceeded the 600-word split
+threshold with S050; its "Stimulus controllers" section was split into
+stimulus-controllers.md, and links in board-delete-id-confirmation.md,
+theme-switch.md and easymde-editor-migration.md were retargeted.

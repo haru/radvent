@@ -1,7 +1,7 @@
 ---
 title: Article Search from the Title Bar
 type: decision
-sources: [S044, S045, S047]
+sources: [S044, S045, S047, S048]
 updated: 2026-12-25
 ---
 
@@ -41,7 +41,8 @@ queries with `#readable?` (S047).
 ## Paging, limits, display
 
 Results are 20 per page; `GET /search/page` returns a Turbo Frame fragment and
-reuses `LoadMorePage`. `q` must be a string without control characters such as NUL (else 400) and at
+reuses `LoadMorePage`. Cutting a page out of the id list lives in the
+`ItemIdPaging` concern, shared with the author page (S048). `q` must be a string without control characters such as NUL (else 400) and at
 most 100 characters after stripping (422 on the screen); empty `q` shows a
 prompt. An enormous `page` gives an empty frame, not an error. Both actions
 share one rate limit, 30 requests per minute per IP, answered with 429

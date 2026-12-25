@@ -1,13 +1,13 @@
 ---
 title: E2E Tests with Playwright (Dedicated Rails Environment)
 type: decision
-sources: [S038, S039]
-updated: 2026-10-25
+sources: [S038, S039, S052]
+updated: 2026-12-25
 ---
 
 # E2E Tests with Playwright (Dedicated Rails Environment)
 
-Feature `021-e2e-playwright-tests` adds browser-driven tests of the main user journey, run with `yarn e2e` (S038, S039). Scenario structure is on [E2E Scenario Design](./e2e-scenario-design.md).
+Feature `021-e2e-playwright-tests` adds browser-driven tests of the main user journey, run with `yarn e2e` (S038, S039). Specs added since extend it to the other screens (S052). Scenario structure is on [E2E Scenario Design](./e2e-scenario-design.md).
 
 ## Why a dedicated environment
 
