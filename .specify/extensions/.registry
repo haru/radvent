@@ -156,7 +156,7 @@
     "orchestrator": {
       "version": "0.1.0",
       "source": "local",
-      "manifest_hash": "sha256:3ab9adf7beb68a2841d73e66491ed0bd2e81a31bb9163e32bb2402faf9c598f6",
+      "manifest_hash": "sha256:8353df512d6deca87809eedab1875db8de40ad777e08e3817f34d0f6dc54dc2e",
       "enabled": true,
       "priority": 10,
       "registered_commands": {
@@ -166,7 +166,7 @@
         ]
       },
       "registered_skills": [],
-      "installed_at": "2026-12-25T10:18:56.096921+00:00"
+      "installed_at": "2026-12-25T10:25:16.722586+00:00"
     }
   }
 }

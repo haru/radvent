@@ -41,7 +41,7 @@ tags:
 defaults:
   supported_models: [opus, sonnet, haiku, fable]
   models:
-    specify: sonnet
+    specify: opus
     clarify: sonnet
     plan: opus
     tasks: sonnet

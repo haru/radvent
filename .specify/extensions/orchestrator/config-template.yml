@@ -20,7 +20,7 @@
 # All phases and their defaults:
 #
 # models:
-#   specify: sonnet
+#   specify: opus
 #   clarify: sonnet        # used by both clarify-ask and clarify-record
 #   plan: opus
 #   tasks: sonnet
