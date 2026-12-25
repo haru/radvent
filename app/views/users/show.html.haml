@@ -1,2 +1,9 @@
-%h1 Users#show
-%p Find me in app/views/users/show.html.haml
+%section.author-page
+  -# A public profile can later be added inside this header without changing the article list.
+  %header.author-page-header
+    %h1.author-page-name= @user.name
+  %section.author-articles
+    - if @author_items.any?
+      = render 'users/articles'
+    - else
+      %p.author-articles-empty= t('users.show.empty')

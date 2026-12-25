@@ -120,6 +120,20 @@ RSpec.describe Item, '.search_readable' do
     expect(search('rails')).to eq([item.id])
   end
 
+  it 'skips orphaned data whose event no longer exists' do
+    gone = make_event
+    make_item(target_event: gone)
+    Event.where(id: gone.id).delete_all
+    expect(search('title')).to be_empty
+  end
+
+  it 'skips orphaned data whose board no longer exists' do
+    gone = create(:board, :public_user)
+    make_item(target_event: make_event(board: gone))
+    Board.where(id: gone.id).delete_all
+    expect(search('title')).to be_empty
+  end
+
   it 'does not query per matched item' do
     3.times { |i| make_item(date: i + 1) }
     baseline = count_queries { search('title') }

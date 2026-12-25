@@ -13,6 +13,9 @@ Rails.application.routes.draw do
   devise_for :users, controllers: { sessions: 'users/sessions', registrations: 'users/registrations',
                                     passwords: 'users/passwords' },
                      skip: [:unlocks]
+  # Public author page; kept after devise_for and limited to digits so devise paths are never captured.
+  get 'users/:id' => 'users#show', as: :user, constraints: { id: /\d+/ }
+  get 'users/:id/page' => 'users#page', as: :user_page, constraints: { id: /\d+/ }
   patch 'theme' => 'themes#update'
   resources :items do
     collection do

@@ -213,6 +213,10 @@ en:
     delete_failed: 'Failed to delete the slot'
   users:
     updated: 'User updated successfully'
+    show:
+      post_date: '%{month}/%{day}/%{year}'
+      empty: 'No published articles'
+      load_more: 'Load more'
   events:
     updated: 'Event updated successfully'
   boards:

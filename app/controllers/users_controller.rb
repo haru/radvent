@@ -2,10 +2,16 @@
 
 # Manages users in the system.
 #
-# Handles listing, showing, editing info, and deleting users (admin functions).
+# +show+ and +page+ make up the public author page listing a user's articles.
+# Listing, editing info and deleting users are admin functions.
 class UsersController < ApplicationController
+  include LoadMorePage
+  include ItemIdPaging
+
   before_action :admin_user!, only: %i[index edit_info update_info destroy]
-  before_action :find_user, only: %i[show edit_info update_info destroy]
+  before_action :find_user, only: %i[show page edit_info update_info destroy]
+  # After find_user so that a missing user answers 404 whatever the page number is.
+  before_action :require_load_more_page, only: :page
 
   # Lists all users (admin view).
   #
@@ -16,10 +22,22 @@ class UsersController < ApplicationController
     render layout: 'admin'
   end
 
-  # Shows a user profile.
+  # Shows the author page: the user's articles that the viewer may read, newest first (page 1). Open to
+  # guests.
   #
   # @return [void]
-  def show; end
+  def show
+    @page = 1
+    assign_author_items
+  end
+
+  # Returns page 2 and above of the author page as a Turbo Frame fragment. Open to guests.
+  #
+  # @return [void]
+  def page
+    assign_author_items
+    render layout: false
+  end
 
   # Displays a form to edit user info (admin view).
   #
@@ -55,7 +73,15 @@ class UsersController < ApplicationController
 
   private
 
+  # Loads the articles of the current page of the author page.
+  #
+  # @return [void]
+  def assign_author_items
+    @author_items, @author_next_page = load_item_page(Item.authored_readable(@user, current_user), @page)
+  end
+
   def find_user
-    @user = User.find(params.expect(:id))
+    @user = User.find_by(id: params.expect(:id))
+    render_not_found unless @user
   end
 end

@@ -22,6 +22,35 @@ RSpec.describe ItemsController do
     create(:item, advent_calendar_item: advent_calendar_item_next)
   end
 
+  describe 'GET #show author link' do
+    render_views
+
+    let(:page) { Capybara.string(response.body) }
+    let(:label) { "#{advent_calendar_item.user_name}#{I18n.t('views.courtesy_title')}" }
+
+    before { allow(Time.zone).to receive(:today).and_return(Date.new(2015, 12, 2)) }
+
+    it 'links the slot display name to the author page of its account' do
+      get :show, params: { id: advent_calendar_item.item.id }
+      expect(page).to have_css(".item-show-header-author a[href='/users/#{user.id}']", exact_text: label)
+    end
+
+    it 'shows plain text when the slot has no account', :aggregate_failures do
+      advent_calendar_item.update_column(:user_id, nil) # rubocop:disable Rails/SkipsModelValidations
+      get :show, params: { id: advent_calendar_item.item.id }
+      expect(page).to have_css('.item-show-header-author', text: label)
+      expect(page).to have_no_css('.item-show-header-author a[href^="/users/"]')
+    end
+
+    it 'shows plain text when the account of the slot has been deleted', :aggregate_failures do
+      user.destroy!
+      sign_out :user
+      get :show, params: { id: advent_calendar_item.item.id }
+      expect(page).to have_css('.item-show-header-author', text: label)
+      expect(page).to have_no_css('.item-show-header-author a[href^="/users/"]')
+    end
+  end
+
   describe 'GET #show' do
     before do
       today = Date.new(2015, 12, 2)
