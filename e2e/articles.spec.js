@@ -36,10 +36,11 @@ test.describe.serial('枠と記事', () => {
     expectNoJsErrors()
   })
 
-  test('準備: alice の公開ボードにイベントと2つの記事を用意する', async ({ browser }) => {
+  test('準備: alice の公開ボードにイベントと3つの記事を用意する', async ({ browser }) => {
     const { page } = await openAs(browser, accounts.alice)
     await createBoard(page, board)
     await createEvent(page, event)
+    await publish(page, 4, 'E2E 四日目の記事', '四日目の本文')
     await publish(page, 5, 'E2E 五日目の記事', '五日目の本文')
     await publish(page, 6, 'E2E 六日目の記事', '六日目の本文')
   })
@@ -52,6 +53,40 @@ test.describe.serial('枠と記事', () => {
     await expect(page.locator('.item-show-header-title')).toHaveText('E2E 五日目の記事')
     await page.locator('.item-nav').first().getByRole('link', { name: 'E2E 六日目の記事' }).click()
     await expect(page).toHaveURL(new RegExp(`${items[6]}$`))
+  })
+
+  test('E-8 記事の前後ナビ: 前の記事が左、次の記事が右に同じ行で並ぶ', async ({ browser }) => {
+    const { page } = await openPage(browser)
+    await page.setViewportSize({ width: 1280, height: 720 })
+    await page.goto(items[5])
+    const navs = page.locator('.item-nav')
+    await expect(navs).toHaveCount(2)
+
+    for (const nav of await navs.all()) {
+      const row = nav.locator('.clearfix')
+      const previous = row.locator('> div').nth(0)
+      const next = row.locator('> div').nth(1)
+      await expect(previous.getByRole('link', { name: 'E2E 四日目の記事' })).toBeVisible()
+      await expect(next.getByRole('link', { name: 'E2E 六日目の記事' })).toBeVisible()
+
+      const [navBox, rowBox, previousBox, nextBox] = await Promise.all(
+        [nav, row, previous, next].map((locator) => locator.boundingBox())
+      )
+      const right = (box) => box.x + box.width
+      const bottom = (box) => box.y + box.height
+      const tolerance = 1
+      expect(Math.abs(previousBox.y - nextBox.y), 'same row').toBeLessThanOrEqual(tolerance)
+      expect(Math.abs(previousBox.x - rowBox.x), 'previous at the left edge').toBeLessThanOrEqual(tolerance)
+      expect(Math.abs(right(nextBox) - right(rowBox)), 'next at the right edge').toBeLessThanOrEqual(tolerance)
+      expect(nextBox.x, 'no overlap').toBeGreaterThanOrEqual(right(previousBox) - tolerance)
+      expect(Math.abs(rowBox.height - previousBox.height), 'one line of links').toBeLessThanOrEqual(tolerance)
+      for (const box of [previousBox, nextBox]) {
+        expect(box.x).toBeGreaterThanOrEqual(navBox.x - tolerance)
+        expect(box.y).toBeGreaterThanOrEqual(navBox.y - tolerance)
+        expect(right(box)).toBeLessThanOrEqual(right(navBox) + tolerance)
+        expect(bottom(box)).toBeLessThanOrEqual(bottom(navBox) + tolerance)
+      }
+    }
   })
 
   test('E-2 すでに使われている日には、他の人は参加登録できない', async ({ browser }) => {
