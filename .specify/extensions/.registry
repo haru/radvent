@@ -152,6 +152,21 @@
         "speckit-wiki-status"
       ],
       "installed_at": "2026-08-14T05:21:25.363014+00:00"
+    },
+    "orchestrator": {
+      "version": "0.1.0",
+      "source": "local",
+      "manifest_hash": "sha256:3ab9adf7beb68a2841d73e66491ed0bd2e81a31bb9163e32bb2402faf9c598f6",
+      "enabled": true,
+      "priority": 10,
+      "registered_commands": {
+        "claude": [
+          "speckit.orchestrator.run",
+          "speckit.orchestrator.resume"
+        ]
+      },
+      "registered_skills": [],
+      "installed_at": "2026-12-25T10:18:56.096921+00:00"
     }
   }
 }

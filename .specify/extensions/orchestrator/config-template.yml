@@ -1,0 +1,39 @@
+# Orchestrator Configuration
+#
+# This file is installed as .specify/extensions/orchestrator/orchestrator-config.yml.
+# Edit it there and uncomment what you want to change. Every setting is optional:
+# anything you leave out uses the default bundled with the extension.
+#
+# Supported YAML subset: nested mappings, comments, quoted strings, integers,
+# booleans and flow lists ([a, b]). Block lists ("- item"), anchors, tags and
+# multi-line strings are rejected.
+
+# -- Model per phase ----------------------------------------------------------
+# Values: opus | sonnet | haiku | fable | inherit
+# "inherit" uses the model of the session that started the run.
+#
+# Changing one phase takes one line, for example:
+#
+# models:
+#   plan: fable
+#
+# All phases and their defaults:
+#
+# models:
+#   specify: sonnet
+#   clarify: sonnet        # used by both clarify-ask and clarify-record
+#   plan: opus
+#   tasks: sonnet
+#   analyze: sonnet
+#   analyze-fix: sonnet
+#   implement: sonnet
+#   review: opus           # used by extension-delegated and built-in review
+#   review-fix: sonnet
+
+# -- Review loop --------------------------------------------------------------
+# Number of fix passes after the first review (integer 0..10).
+# 0 = review once and never fix. Findings that remain after the last pass are
+# reported as unresolved and the run ends as "incomplete".
+#
+# review:
+#   max_fix_iterations: 2
