@@ -1,0 +1,55 @@
+schema_version: "1.0"
+
+extension:
+  id: "orchestrator"
+  name: "Pipeline Orchestrator"
+  version: "0.1.0"
+  description: "Runs the full Spec-Driven Development workflow (specify, clarify, plan, tasks, analyze, implement, review) from a single command, one sub-agent per phase."
+  author: "Haruyuki Iida"
+  license: "MIT"
+
+requires:
+  speckit_version: ">=1.5.0"
+
+provides:
+  commands:
+    - name: "speckit.orchestrator.run"
+      file: "commands/run.md"
+      description: "Run the full Spec-Driven Development pipeline from one feature description"
+    - name: "speckit.orchestrator.resume"
+      file: "commands/resume.md"
+      description: "Resume a failed or interrupted orchestrator run"
+
+  config:
+    - name: "orchestrator-config.yml"
+      template: "config-template.yml"
+      description: "Per-phase model selection and review loop limit"
+      required: false
+
+  scripts:
+    - name: "orchestrator-sh"
+      file: "scripts/bash/orchestrator.sh"
+      executable: true
+
+tags:
+  - "orchestration"
+  - "automation"
+  - "workflow"
+
+# Bundled defaults. Overridden by .specify/extensions/orchestrator/orchestrator-config.yml.
+# This block is read by the helper with a restricted YAML subset parser.
+defaults:
+  supported_models: [opus, sonnet, haiku, fable]
+  models:
+    specify: opus
+    clarify: sonnet
+    plan: opus
+    tasks: sonnet
+    analyze: sonnet
+    analyze-fix: sonnet
+    implement: sonnet
+    review: opus
+    review-fix: sonnet
+    commit-message: sonnet
+  review:
+    max_fix_iterations: 2
