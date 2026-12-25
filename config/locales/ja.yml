@@ -482,6 +482,9 @@ ja:
     dark: 'Dark'
     update_failed: 'テーマの保存に失敗しました'
   devise:
+    registrations:
+      edit:
+        current_password_only_to_change_password: 'パスワードを変更する場合のみ入力してください'
     sessions:
       signed_in: ""
       signed_out: ""

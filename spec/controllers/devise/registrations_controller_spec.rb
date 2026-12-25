@@ -257,7 +257,9 @@ RSpec.describe Users::RegistrationsController do # rubocop:disable RSpec/SpecFil
       sign_in user
       create(:item, advent_calendar_item: create(:advent_calendar_item, user: user, date: 1), title: 'Still listed')
       allow(Time.zone).to receive(:today).and_return(Date.new(2030, 1, 1))
-      put :update, params: { user: { name: 'renamed', current_password: 'wrong-password' } }
+      new_password = { password: 'newpassword1', password_confirmation: 'newpassword1' }
+      attrs = { name: 'renamed', current_password: 'wrong-password' }.merge(new_password)
+      put :update, params: { user: attrs }
     end
 
     it 'keeps the settings tab selected and shows the errors', :aggregate_failures do
@@ -269,6 +271,125 @@ RSpec.describe Users::RegistrationsController do # rubocop:disable RSpec/SpecFil
 
     it 'still renders the posts list in the posts pane' do
       expect(page.find_by_id('my-page-posts', visible: :all).text(:all)).to include('Still listed')
+    end
+  end
+
+  describe 'PUT #update without a password change' do
+    before { sign_in user }
+
+    # Sends an update with the given attributes.
+    #
+    # @param attrs [Hash] submitted user attributes
+    # @return [void]
+    def update_with(attrs)
+      put :update, params: { user: attrs }
+    end
+
+    it 'updates only the name with blank password fields (C-1)', :aggregate_failures do
+      update_with(name: 'renamed', password: '', password_confirmation: '', current_password: '')
+      expect(response).to have_http_status(:redirect)
+      expect(user.reload.name).to eq 'renamed'
+      expect(user.valid_password?(user.password)).to be true
+    end
+
+    it 'updates only the email with the password keys missing (C-1)', :aggregate_failures do
+      update_with(email: 'changed@example.com')
+      expect(user.reload.email).to eq 'changed@example.com'
+      expect(user.valid_password?(user.password)).to be true
+    end
+
+    it 'succeeds with no change at all (C-1)' do
+      update_with(name: user.name, email: user.email)
+      expect(response).to have_http_status(:redirect)
+    end
+
+    it 'treats whitespace-only password fields as blank (C-1)' do
+      update_with(name: 'renamed', password: '  ', password_confirmation: ' ')
+      expect(user.reload.name).to eq 'renamed'
+    end
+
+    it 'ignores a wrong current password when passwords are blank (C-2)', :aggregate_failures do
+      update_with(name: 'renamed', current_password: 'wrong-password')
+      expect(response).to have_http_status(:redirect)
+      expect(user.reload.name).to eq 'renamed'
+    end
+
+    it 'reports only the name error for a blank name (C-1)', :aggregate_failures do
+      update_with(name: '')
+      expect(response).to have_http_status(:unprocessable_content)
+      expect(assigns(:user).errors.attribute_names).to eq [:name]
+    end
+
+    it 'rejects an invalid email without a current_password error (C-1)', :aggregate_failures do
+      update_with(email: 'bad')
+      expect(assigns(:user).errors.attribute_names).to eq [:email]
+    end
+  end
+
+  describe 'PUT #update with a password change' do
+    before { sign_in user }
+
+    # Sends a name change together with the given password attributes.
+    #
+    # @param attrs [Hash] submitted password attributes
+    # @return [void]
+    def change_with(attrs)
+      put :update, params: { user: { name: 'renamed' }.merge(attrs) }
+    end
+
+    # @return [void]
+    def expect_nothing_changed
+      user.reload
+      expect(user.name).not_to eq 'renamed'
+      expect(user.valid_password?(user.password)).to be true
+    end
+
+    it 'requires the current password for a new password (C-3)', :aggregate_failures do
+      change_with(password: 'newpassword1', password_confirmation: 'newpassword1', current_password: '')
+      expect(assigns(:user).errors.attribute_names).to include(:current_password)
+      expect_nothing_changed
+    end
+
+    it 'rejects a wrong current password (C-4)', :aggregate_failures do
+      change_with(password: 'newpassword1', password_confirmation: 'newpassword1', current_password: 'wrong-password')
+      expect(assigns(:user).errors.attribute_names).to include(:current_password)
+      expect_nothing_changed
+    end
+
+    it 'changes the password with the correct current password (C-5)', :aggregate_failures do
+      change_with(password: 'newpassword1', password_confirmation: 'newpassword1', current_password: user.password)
+      expect(user.reload.name).to eq 'renamed'
+      expect(user.valid_password?('newpassword1')).to be true
+    end
+
+    it 'requires the current password for a confirmation-only input (C-6)', :aggregate_failures do
+      change_with(password_confirmation: 'newpassword1', current_password: 'wrong-password')
+      expect(assigns(:user).errors.attribute_names).to include(:current_password)
+      expect_nothing_changed
+    end
+
+    it 'fails a confirmation-only input even with the correct current password (C-7)', :aggregate_failures do
+      change_with(password_confirmation: 'newpassword1', current_password: user.password)
+      expect(response).to have_http_status(:unprocessable_content)
+      expect_nothing_changed
+    end
+  end
+
+  describe 'GET #edit current password hint' do
+    render_views
+
+    before { sign_in user }
+
+    it 'explains in Japanese that it is only needed to change the password (U-1)', :aggregate_failures do
+      get :edit
+      expect(response.body).to include('(パスワードを変更する場合のみ入力してください)')
+      expect(response.body).to include('user[current_password]')
+    end
+
+    it 'explains in English that it is only needed to change the password (U-2)' do
+      request.headers['Accept-Language'] = 'en'
+      get :edit
+      expect(response.body).to include('(required only when you change your password)')
     end
   end
 

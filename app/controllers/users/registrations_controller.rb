@@ -28,6 +28,22 @@ module Users
     rate_limit to: 5, within: 1.hour, only: :create, prepend: true,
                with: :render_too_many_requests
 
+    protected
+
+    # Requires the current password only when a new password or its confirmation is submitted.
+    #
+    # Blank password fields leave the password untouched, so the account is updated without
+    # asking for (or checking) the current password.
+    #
+    # @param resource [User] the account being updated
+    # @param params [ActionController::Parameters] the permitted account attributes
+    # @return [Boolean] whether the account was updated
+    def update_resource(resource, params)
+      return super if params[:password].present? || params[:password_confirmation].present?
+
+      resource.update_without_password(params.except(:current_password))
+    end
+
     private
 
     # Assigns the first page of the signed-in user's posts.

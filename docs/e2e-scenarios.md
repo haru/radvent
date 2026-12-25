@@ -42,7 +42,7 @@ A-6 to A-9 need no tab click: the my page opens on the "Account settings" tab.
 | A-3 🆕 | Sign-up with a taken e-mail and a mismatching confirmation shows the errors and creates no account |
 | A-4 🆕 | Signed-in users are redirected away from the sign-in and sign-up screens |
 | A-5 🆕 | Password reset request: malformed e-mail is rejected, unknown and known e-mails get the same notice |
-| A-6 🆕 | My page (settings tab): changing the name needs the current password; with it the header shows the new name |
+| A-6 🆕 | My page (settings tab): the name can be changed with the password fields left blank; the header shows the new name |
 | A-7 🆕 | My page: changing the password, then logging in with the new one only |
 | A-8 🆕 | Theme switch (light / dark / system) is applied to the page and survives a reload |
 | A-9 🆕 | Cancel my account removes the account and ends the session |
@@ -55,7 +55,7 @@ A-6 to A-9 need no tab click: the my page opens on the "Account settings" tab.
 | M-1 🆕 | The my page opens on the "Account settings" tab; clicking "My posts" lists a published article with its status, board and event, and its title opens the article |
 | M-2 🆕 | A scheduled article's title leads to the edit screen; an unwritten slot's "write article" link leads to the article form |
 | M-3 🆕 | The "Account settings" tab (the default, shown without clicking) holds the account form, the theme settings and the cancel-account button |
-| M-4 🆕 | A failed save re-renders the my page with the errors and the "Account settings" tab selected |
+| M-4 🆕 | A failed save (new password with a wrong current password) re-renders the my page with the errors and the "Account settings" tab selected |
 | M-5 🆕 | With 21+ slots, "Load more" appends the next page on the same screen and the link disappears on the last page |
 
 ### R. Article search (`e2e/search.spec.js`) — S17
