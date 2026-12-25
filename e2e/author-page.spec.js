@@ -136,5 +136,9 @@ test.describe.serial('著者ページ', () => {
     await expect(entries(page).last()).toContainText(title(1))
     await expect(loadMore(page)).toHaveCount(0)
     await expect(page).toHaveURL(new RegExp(`${authorPath}$`))
+    // A link inside the appended frame must leave the frame and open the article.
+    await entries(page).last().getByRole('link', { name: title(1), exact: true }).click()
+    await expect(page).toHaveURL(/\/items\/\d+$/)
+    await expect(page.getByRole('heading', { name: title(1) })).toBeVisible()
   })
 })

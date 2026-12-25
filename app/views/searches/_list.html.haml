@@ -6,7 +6,7 @@
     - excerpt = search_excerpt(item.body, @keywords)
     %li.article-list-item.search-result
       %h2.article-list-title.search-result-title
-        = link_to highlight_keywords(item.title, @keywords), item_path(item), class: 'stretched-link'
+        = link_to highlight_keywords(item.title, @keywords), item_path(item), class: 'stretched-link', data: { turbo_frame: '_top' }
       .article-list-meta.search-result-meta
         %span.search-result-author= "#{slot.user_name}#{t('views.courtesy_title')}"
         %span.search-result-board= other_board_label(slot.event.board)

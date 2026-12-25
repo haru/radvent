@@ -101,5 +101,8 @@ test.describe.serial('マイページ', () => {
     await expect.poll(() => page.locator('#my-page-posts li.my-posts-item').count()).toBeGreaterThan(20)
     await expect(page.getByRole('link', { name: 'もっと見る' })).toHaveCount(0)
     await expect(page).toHaveURL(/\/users\/edit$/)
+    // A link inside the appended frame must leave the frame and open the article.
+    await postsRow(page, 'E2E マイページ公開済み記事').getByRole('link').click()
+    await expect(page).toHaveURL(/\/items\/\d+$/)
   })
 })

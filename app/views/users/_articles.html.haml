@@ -5,7 +5,7 @@
     - slot = item.advent_calendar_item
     %li.article-list-item.author-article
       %h2.article-list-title.author-article-title
-        = link_to item.title, item_path(item), class: 'stretched-link'
+        = link_to item.title, item_path(item), class: 'stretched-link', data: { turbo_frame: '_top' }
       .article-list-meta.author-article-meta
         %span.author-article-date= t('users.show.post_date', year: slot.year, month: slot.month, day: slot.date)
         %span.author-article-board= other_board_label(slot.event.board)

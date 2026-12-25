@@ -382,6 +382,12 @@ RSpec.describe UsersController do
       sorted.reverse.map { |item| item_path(item) }
     end
 
+    it 'makes the titles leave the load-more frame' do
+      make_items(21)
+      get :page, params: { id: author.id, page: '2' }
+      expect(page).to have_css(".author-article-title a[data-turbo-frame='_top']", count: 1)
+    end
+
     it 'offers the next page when there are more than 20 articles', :aggregate_failures do
       make_items(21)
       get :show, params: { id: author.id }

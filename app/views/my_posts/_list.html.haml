@@ -10,11 +10,11 @@
         .my-posts-title
           - case status
           - when :published
-            = link_to item.title, item_path(item), class: 'stretched-link'
+            = link_to item.title, item_path(item), class: 'stretched-link', data: { turbo_frame: '_top' }
           - when :scheduled
-            = link_to item.title, edit_item_path(item), class: 'stretched-link'
+            = link_to item.title, edit_item_path(item), class: 'stretched-link', data: { turbo_frame: '_top' }
           - when :unwritten
-            = link_to t('my_page.write_article'), new_item_path(id: slot.id, date: slot.date), class: 'stretched-link'
+            = link_to t('my_page.write_article'), new_item_path(id: slot.id, date: slot.date), class: 'stretched-link', data: { turbo_frame: '_top' }
           - else
             - raise ArgumentError, "unknown post status: #{status.inspect}"
         .my-posts-meta
