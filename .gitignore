@@ -79,3 +79,4 @@ db/schema.rb
 /test-results/
 /playwright-report/
 /public/e2e-assets
+.serena/
