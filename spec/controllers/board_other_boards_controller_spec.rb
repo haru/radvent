@@ -39,6 +39,18 @@ RSpec.describe BoardOtherBoardsController do
       end
     end
 
+    context 'when the cards are rendered' do
+      render_views
+
+      before { create_boards(12) }
+
+      it 'makes the cards leave the load-more frame' do
+        get :index, params: { board_ref_id: viewer_board.id, page: 2 }
+        cards = Capybara.string(response.body).all('a.other-board-card')
+        expect(cards.pluck(:'data-turbo-frame')).to eq(%w[_top _top])
+      end
+    end
+
     context 'when fewer than 10 boards remain' do
       before { create_boards(12) }
 

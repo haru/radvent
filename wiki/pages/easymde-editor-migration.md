@@ -1,16 +1,22 @@
 ---
 title: EasyMDE Editor Migration
 type: decision
-sources: [S011, S012]
-updated: 2026-10-24
+sources: [S011, S012, S051]
+updated: 2026-12-25
 ---
 
 # EasyMDE Editor Migration
 
-Feature `002-easymde-editor` (spec, drafted 2026-02-28) plans to complete the
-migration of the item authoring editor to EasyMDE's built-in feature set,
-retiring the custom split-pane preview and legacy upload UI that
-[Views and Frontend](./views-and-frontend.md) currently documents (S011).
+Feature `002-easymde-editor` (spec, drafted 2026-02-28) specifies completing
+the migration of the item authoring editor to EasyMDE's built-in feature set,
+retiring the custom split-pane preview and legacy upload UI (S011).
+
+## As implemented
+
+`editor_controller` configures EasyMDE with `preview`, `side-by-side`,
+`fullscreen`, `guide` and `upload-image` toolbar buttons. Its preview renders
+with `marked` and sanitizes with `DOMPurify`. `forceSync` is on and the spell
+checker off (S051). See [Views and Frontend](./views-and-frontend.md).
 
 ## What changes
 
@@ -37,7 +43,7 @@ retiring the custom split-pane preview and legacy upload UI that
   rendering is sanitized as part of this feature; the article *display*
   page's Markdown rendering is explicitly out of scope and keeps its current
   behavior (S011). See `markdown_controller`'s `marked` + `DOMPurify` pipeline
-  in [JavaScript and CSS Asset Pipeline](./javascript-asset-pipeline.md),
+  in [Stimulus Controllers](./stimulus-controllers.md),
   which already sanitizes the display page — the editor preview needs its
   own equivalent.
 - **Image upload UI**: EasyMDE's built-in toolbar button was chosen over

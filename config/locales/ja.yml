@@ -418,6 +418,10 @@ ja:
     delete_failed: '枠を削除できませんでした'
   users:
     updated: 'ユーザーを更新しました'
+    show:
+      post_date: '%{year}年%{month}月%{day}日'
+      empty: '公開されている記事はありません'
+      load_more: 'もっと見る'
   events:
     updated: 'イベントを更新しました'
   board_memberships:

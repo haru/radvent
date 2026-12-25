@@ -52,6 +52,12 @@ RSpec.describe MyPostsController do
         expect(page).to have_no_css('turbo-frame#my-posts-page-3')
       end
 
+      it 'makes the row links leave the load-more frame' do
+        create_slots(25)
+        get :index, params: { page: 2 }
+        expect(page).to have_css(".my-posts-title a[data-turbo-frame='_top']", count: 5)
+      end
+
       it 'links to the next page when more rows remain', :aggregate_failures do
         create_slots(45)
         get :index, params: { page: 2 }

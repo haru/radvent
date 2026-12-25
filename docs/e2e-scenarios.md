@@ -27,6 +27,7 @@ Legend: ✅ covered by the main journey, 🆕 added by the extended specs.
 | S15 | Admin: user list / edit / delete | `/users`, `/user/:id/edit` |
 | S16 | Error pages (403, 404) | — |
 | S17 | Article search (title-bar search form, results) | `/search`, `/search/page` |
+| S18 | Author page (the articles of one user) | `/users/:id`, `/users/:id/page` |
 
 ## 2. Scenarios
 
@@ -68,6 +69,16 @@ A-6 to A-9 need no tab click: the my page opens on the "Account settings" tab.
 | R-5 🆕 | With 21+ matches, "Load more" appends the next page on the same screen and the button disappears on the last page; the count shows all matches |
 | R-6 🆕 | At 375px width the search works from the opened hamburger menu and the page does not scroll horizontally |
 | R-7 🆕 | In the dark theme the results and the highlight stay readable |
+
+### P. Author page (`e2e/author-page.spec.js`) — S18
+
+| ID | Scenario |
+|----|----------|
+| P-1 🆕 | The author name in an article header opens the author page with the account name as the heading and the articles newest first, with date, board and event |
+| P-2 🆕 | A title on the author page opens the article |
+| P-3 🆕 | Private-board and unpublished articles are not shown to a guest or a non-member; the owner additionally sees only the published private-board article |
+| P-4 🆕 | A user with no visible article shows the empty state; a user that does not exist shows the 404 page |
+| P-5 🆕 | With 21+ articles, "Load more" appends the next page on the same screen and the link disappears on the last page |
 
 ### B. Administration (`e2e/admin.spec.js`) — S15
 

@@ -1,0 +1,3 @@
+= turbo_frame_tag "author-articles-page-#{@page}" do
+  - if @author_items.any?
+    = render 'users/articles'

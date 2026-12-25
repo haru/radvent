@@ -114,6 +114,9 @@ test.describe.serial('記事検索', () => {
     await expect(results(page)).toHaveCount(21)
     await expect(page.getByRole('link', { name: 'もっと見る' })).toHaveCount(0)
     await expect(page).toHaveURL(new RegExp(`/search\\?q=${manyWord}$`))
+    // A link inside the appended frame must leave the frame and open the article.
+    await results(page).last().getByRole('link').click()
+    await expect(page).toHaveURL(/\/items\/\d+$/)
   })
 
   test('R-6 スマートフォン幅でも、メニューを開けば検索でき、横スクロールが出ない', async ({ browser }) => {

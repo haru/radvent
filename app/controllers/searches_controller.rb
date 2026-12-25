@@ -6,9 +6,8 @@
 # recompute the same ordered list of readable item ids and cut their page out of it.
 class SearchesController < ApplicationController
   include LoadMorePage
+  include ItemIdPaging
 
-  # Number of results per page.
-  PAGE_SIZE = 20
   # Longest accepted search text, in characters, after stripping.
   MAX_QUERY_LENGTH = 100
   # Characters that are never valid in a query: control characters other than whitespace (e.g. NUL).
@@ -91,26 +90,11 @@ class SearchesController < ApplicationController
 
   # Loads the readable ids, the total and the items of the current page.
   #
-  # The ids and the page items come from two queries, so an item deleted in between raises +KeyError+
-  # (a 500, deliberately not papered over; see ADR 0015).
-  #
   # @return [void]
   def assign_results
     ids = Item.search_readable(@keywords, current_user)
     @search_total = ids.size
-    offset = (@page - 1) * PAGE_SIZE
-    @search_items = load_items(offset < ids.size ? ids.slice(offset, PAGE_SIZE) : [])
-    @search_next_page = @page + 1 if ids.size > offset + PAGE_SIZE
-  end
-
-  # Loads the items of one page, keeping the order of +ids+.
-  #
-  # @param ids [Array<Integer>] the item ids of the page
-  # @return [Array<Item>] the items, with slot, event and board loaded
-  # @raise [KeyError] when an id no longer exists
-  def load_items(ids)
-    by_id = Item.where(id: ids).includes(advent_calendar_item: { event: :board }).index_by(&:id)
-    ids.map { |id| by_id.fetch(id) }
+    @search_items, @search_next_page = load_item_page(ids, @page)
   end
 
   # Renders the result screen with only a guidance message.

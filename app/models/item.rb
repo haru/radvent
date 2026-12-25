@@ -9,7 +9,7 @@ class Item < ApplicationRecord
   # Case-insensitive partial match on title or body; +!+ is the escape character (see Board::MATCH_SQL).
   KEYWORD_SQL = "LOWER(items.title) LIKE LOWER(:p) ESCAPE '!' OR LOWER(items.body) LIKE LOWER(:p) ESCAPE '!'"
 
-  # +inverse_of+ is required by .search_readable: AdventCalendarItem#published? reads +item+, and without the
+  # +inverse_of+ is required by .readable_ids: AdventCalendarItem#published? reads +item+, and without the
   # inverse every matched slot would query its item again (N+1).
   belongs_to :advent_calendar_item, inverse_of: :item
   has_many :comments, -> { order(:id) }, dependent: :destroy, inverse_of: :item
@@ -20,23 +20,57 @@ class Item < ApplicationRecord
 
   # Returns the ids of the items matching all keywords that the user may read, newest publish date first.
   #
-  # Each keyword must appear (case-insensitively, as plain text) in the title or the body. Readability is
-  # decided by Board#visible?, memoized per board, and AdventCalendarItem#published?. These are the same
-  # primitives #readable? combines, but the combination is repeated here, so it must be kept equivalent to
-  # #readable? by hand; spec/models/item_search_readable_spec.rb checks that for every role.
-  # Item rows are loaded with only +id+ and the slot id (no title or body).
+  # Each keyword must appear (case-insensitively, as plain text) in the title or the body. Readability and
+  # ordering are decided by .readable_ids.
   #
   # @param keywords [Array<String>] non-empty list of non-blank keywords, all of which must match
   # @param user [User, nil] the viewer, nil for a guest
   # @return [Array<Integer>] item ids ordered by publish date, then id, both descending
   # @raise [ArgumentError] when keywords is empty or contains a blank keyword (never returns every item)
   # @raise [Date::Error] when a matched slot has a date that does not exist in its event's month
+  # @raise [NoMethodError] when the slot, event or board of a matched item no longer exists
   def self.search_readable(keywords, user)
     require_keywords!(keywords)
+    readable_ids(keyword_matches(keywords), user)
+  end
+
+  # Returns the ids of the items written on the author's slots that the viewer may read, newest publish
+  # date first.
+  #
+  # The author is identified by the slot's account, never by its display name.
+  #
+  # @param author [User] the account that owns the slots
+  # @param viewer [User, nil] the viewer, nil for a guest
+  # @return [Array<Integer>] item ids ordered by publish date, then id, both descending
+  # @raise [Date::Error] when a matched slot has a date that does not exist in its event's month
+  # @raise [NoMethodError] when the event or board of a matched slot no longer exists
+  def self.authored_readable(author, viewer)
+    scope = joins(:advent_calendar_item).where(advent_calendar_items: { user_id: author.id })
+    readable_ids(scope, viewer)
+  end
+
+  # Filters the items of +scope+ down to those the user may read and orders them.
+  #
+  # Readability is decided by Board#visible?, memoized per board, and AdventCalendarItem#published?. These
+  # are the same primitives #readable? combines, but the combination is repeated here, so it must be kept
+  # equivalent to #readable? by hand; the specs of .search_readable and .authored_readable check that for
+  # every role. Item rows are loaded with only +id+ and the slot id (no title or body).
+  #
+  # Orphaned items (slot, event or board no longer exists) are broken data and are not skipped: they raise.
+  #
+  # @param scope [ActiveRecord::Relation] the candidate items: an Item relation narrowed only by +where+ and
+  #   +joins+, because this method adds its own +select+ and +preload+
+  # @param user [User, nil] the viewer, nil for a guest
+  # @return [Array<Integer>] item ids ordered by publish date, then id, both descending
+  # @raise [Date::Error] when a slot has a date that does not exist in its event month
+  # @raise [NoMethodError] when a slot, event or board no longer exists
+  def self.readable_ids(scope, user)
     visible = Hash.new { |hash, board| hash[board] = board.visible?(user) }.compare_by_identity
-    readable = keyword_matches(keywords).select { |item| readable_slot?(item.advent_calendar_item, visible) }
+    items = scope.select(:id, :advent_calendar_item_id).preload(advent_calendar_item: { event: :board })
+    readable = items.select { |item| readable_slot?(item.advent_calendar_item, visible) }
     readable.sort_by { |item| publish_sort_key(item) }.reverse.map(&:id)
   end
+  private_class_method :readable_ids
 
   # Guards the search contract: it never turns an empty or blank keyword into "match everything".
   #
@@ -48,14 +82,12 @@ class Item < ApplicationRecord
   end
   private_class_method :require_keywords!
 
-  # Loads the items matching every keyword with only the columns needed to judge readability.
+  # Narrows the items to those matching every keyword.
   #
   # @param keywords [Array<String>] the keywords
-  # @return [ActiveRecord::Relation] items with advent_calendar_item, event and board preloaded
+  # @return [ActiveRecord::Relation] the matching items
   def self.keyword_matches(keywords)
     keywords.reduce(all) { |scope, keyword| scope.where(KEYWORD_SQL, p: like_pattern(keyword)) }
-            .select(:id, :advent_calendar_item_id)
-            .preload(advent_calendar_item: { event: :board })
   end
   private_class_method :keyword_matches
 

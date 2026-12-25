@@ -1,7 +1,7 @@
 %ul.other-boards-list
   - @other_boards.each do |board|
     %li.other-boards-list-item
-      = link_to other_board_path(board), class: 'other-board-card' do
+      = link_to other_board_path(board), class: 'other-board-card', data: { turbo_frame: '_top' } do
         %span.other-board-card-icon{ class: ('is-top' if board.board_type_top?) }
           %i.fas{ class: board.board_type_top? ? 'fa-house' : 'fa-chalkboard' }
         %span.other-board-card-main
