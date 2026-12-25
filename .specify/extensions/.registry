@@ -165,7 +165,10 @@
           "speckit.orchestrator.resume"
         ]
       },
-      "registered_skills": [],
+      "registered_skills": [
+        "speckit-orchestrator-run",
+        "speckit-orchestrator-resume"
+      ],
       "installed_at": "2026-12-25T11:01:43.702294+00:00"
     }
   }
