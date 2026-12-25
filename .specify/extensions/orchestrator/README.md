@@ -85,7 +85,7 @@ review:
 
 | Setting | Values | Default |
 | --- | --- | --- |
-| `models.specify`, `models.clarify`, `models.plan`, `models.tasks`, `models.analyze`, `models.analyze-fix`, `models.implement`, `models.review`, `models.review-fix` | `opus`, `sonnet`, `haiku`, `fable`, or `inherit` (use the model of the session that started the run) | `plan` and `review`: `opus`; others: `sonnet` |
+| `models.specify`, `models.clarify`, `models.plan`, `models.tasks`, `models.analyze`, `models.analyze-fix`, `models.implement`, `models.review`, `models.review-fix` | `opus`, `sonnet`, `haiku`, `fable`, or `inherit` (use the model of the session that started the run) | `specify`, `plan` and `review`: `opus`; others: `sonnet` |
 | `review.max_fix_iterations` | integer 0 to 10; `0` reviews once and never fixes | `2` |
 
 `models.clarify` applies to both clarify sub-agents, and `models.review` to both the review-extension and the built-in review. The list of supported models lives in `extension.yml` (`defaults.supported_models`), not in code.

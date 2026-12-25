@@ -115,6 +115,7 @@ A-6 to A-9 need no tab click: the my page opens on the "Account settings" tab.
 | E-5 🆕 | Image upload in the editor inserts markdown and the image is served |
 | E-6 🆕 | Previous / next navigation between articles |
 | E-7 🆕 | Markdown rendering: code block, list, link, HTML is escaped |
+| E-8 🆕 | Previous / next links share one row in both navigation bars at 1280px: previous at the left edge, next at the right edge |
 
 ### F. Comments and likes (`e2e/comments.spec.js`) — S14
 
