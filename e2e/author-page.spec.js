@@ -29,6 +29,14 @@ const privateDay = 25
 const entries = (page) => page.locator('ol.author-articles-list li.author-article')
 const loadMore = (page) => page.getByRole('link', { name: 'もっと見る' })
 
+const computed = (locator, property) =>
+  locator.evaluate((el, name) => window.getComputedStyle(el).getPropertyValue(name), property)
+const linkStyle = async (link) => ({
+  color: await computed(link, 'color'),
+  line: await computed(link, 'text-decoration-line'),
+  opacity: await computed(link, 'opacity'),
+})
+
 // Set by the preparation test from the author link of an article header.
 let authorPath
 
@@ -140,5 +148,39 @@ test.describe.serial('著者ページ', () => {
     await entries(page).last().getByRole('link', { name: title(1), exact: true }).click()
     await expect(page).toHaveURL(/\/items\/\d+$/)
     await expect(page.getByRole('heading', { name: title(1) })).toBeVisible()
+  })
+
+  test('P-6 記事ヘッダーの著者名リンクは、ライト・ダークとも周囲と同じ色で下線がなく、ホバーで薄くなる', async ({ browser }) => {
+    const { page } = await openPage(browser)
+    watchJsErrors(page.context())
+    await page.goto(authorPath)
+    await entries(page).first().getByRole('link', { name: title(publicDays), exact: true }).click()
+    await expect(page).toHaveURL(/\/items\/\d+$/)
+    const link = page.locator('.item-show-header-author a.item-show-header-author-link')
+
+    for (const theme of ['light', 'dark']) {
+      await page.evaluate((value) => document.documentElement.setAttribute('data-theme', value), theme)
+      // Compared with the surrounding text, never with a fixed color.
+      const color = await computed(page.locator('.item-show-header-author'), 'color')
+      expect(await computed(page.locator('.item-show-header-author small'), 'color')).toBe(color)
+      const plain = { color, line: 'none', opacity: '1' }
+      await expect.poll(() => linkStyle(link), theme).toEqual(plain)
+
+      await link.hover()
+      // Same color as the surrounding text, only faded.
+      await expect.poll(async () => Number((await linkStyle(link)).opacity), theme).toBeLessThan(1)
+      expect(await linkStyle(link), theme).toMatchObject({ color, line: 'none' })
+      await page.mouse.move(0, 0)
+      await expect.poll(() => linkStyle(link), theme).toEqual(plain)
+
+      // Leave the link and come back with the keyboard, so that the browser shows keyboard focus.
+      await link.focus()
+      await page.keyboard.press('Shift+Tab')
+      await page.keyboard.press('Tab')
+      await expect(link, theme).toBeFocused()
+      await expect.poll(() => linkStyle(link), theme).toEqual(plain)
+      expect(await computed(link, 'outline-style'), theme).toBe('solid')
+      await link.blur()
+    }
   })
 })

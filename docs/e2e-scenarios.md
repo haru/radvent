@@ -79,6 +79,7 @@ A-6 to A-9 need no tab click: the my page opens on the "Account settings" tab.
 | P-3 🆕 | Private-board and unpublished articles are not shown to a guest or a non-member; the owner additionally sees only the published private-board article |
 | P-4 🆕 | A user with no visible article shows the empty state; a user that does not exist shows the 404 page |
 | P-5 🆕 | With 21+ articles, "Load more" appends the next page on the same screen and the link disappears on the last page |
+| P-6 🆕 | In both light and dark themes, the author link in an article header has the same color as the surrounding text and no underline, fades on hover, and shows an outline on keyboard focus |
 
 ### B. Administration (`e2e/admin.spec.js`) — S15
 
