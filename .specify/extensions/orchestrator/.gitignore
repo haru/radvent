@@ -1,0 +1,9 @@
+tmp/
+# Spec Kit extension catalog cache
+.specify/extensions/.cache/
+specs/
+
+# Python
+__pycache__/
+.pytest_cache/
+*.pyc
