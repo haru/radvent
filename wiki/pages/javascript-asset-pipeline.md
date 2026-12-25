@@ -1,8 +1,8 @@
 ---
 title: JavaScript and CSS Asset Pipeline
 type: component
-sources: [S010, S011, S012, S013, S015, S017, S021, S040]
-updated: 2026-10-30
+sources: [S010, S011, S012, S017, S021, S050, S051]
+updated: 2026-12-25
 ---
 
 # JavaScript and CSS Asset Pipeline
@@ -28,21 +28,9 @@ calls `new mdb.Input(el).init()` / `.update()`, bound to `turbo:load` and
 
 ## Stimulus controllers
 
-| Controller | Purpose |
-|-----------|---------|
-| `markdown_controller` | Renders Markdown via `marked` + `DOMPurify`; triggers `hljs.highlightBlock` for code blocks (S010) |
-| `comment_controller` | Renders comments; uses a `rendered` data-attribute flag so Markdown is converted exactly once, preventing double-render (S010) |
-| `editor_controller` | Manages the EasyMDE instance; its `_uploadImage` function handles image uploads (below) (S010) |
-| `datatable_controller` | Initializes `simple-datatables` for admin list views (search/sort) (S010) |
-| `popover_controller` | MDB Popover lifecycle — init on `connect`, dispose on `disconnect` (S010) |
-| `navbar_dropdown_controller` | Mobile/desktop dropdown state; closes on outside click (S010) |
-| `board_delete_confirmation_controller` | Disables the board-delete submit button until the typed board ID matches the target board's ID in real time (S013) |
-| `member_search_controller` | Debounced, abortable candidate search for the member form — see [Board Member Search](board-member-search.md) (S040) |
-| `theme_controller` | Feature `007-theme-switch`: applies the picked theme to `data-theme` immediately, `fetch`-PATCHes `theme_path`, and rolls back on failure — see [Manual Theme Selection](./theme-switch.md) (S015) |
-
-Controllers are auto-registered via a manifest rather than explicit imports —
-this cuts boilerplate but means a controller's filename/naming must follow
-Stimulus's convention or it silently won't register (S010).
+The controller list and how controllers are registered are on
+[Stimulus Controllers](./stimulus-controllers.md) (split out at the 600-word
+threshold) (S050).
 
 ## CSS pipeline
 
@@ -62,17 +50,18 @@ close-button regression in Devise alerts), `comments.scss` / `likes.scss`
 ## Image upload flow
 
 `editor_controller`'s `_uploadImage`: client-side checks a 10MB size limit
-and a JPEG/PNG/GIF/WebP whitelist before sending; reads the CSRF token from
+and a JPEG/PNG/GIF/WebP whitelist before sending, and fails if the form has no
+`item[advent_calendar_item_id]` field, which is sent with the file (S051); reads the CSRF token from
 the document's meta tags; `fetch`-POSTs to `AttachmentsController#create`,
 which stores the file via CarrierWave's `ImageUploader` and returns JSON with
 `image_url`; the client inserts that as Markdown image syntax at the cursor
 (S010). See [Domain Model](./domain-model.md) for the `Attachment` model.
 
-**Planned**: feature `002-easymde-editor` moves the upload entry point to
-EasyMDE's own toolbar image button, deleting the legacy file-select UI
-entirely; the endpoint and response handling stay the same, and on upload
-failure the editor must show an error at the top of the editor and leave
-existing content untouched. See
+The entry point is EasyMDE's `upload-image` toolbar button. While an upload
+runs, the button is disabled and gets a `loading` class, by wrapping
+`imageUploadFunction` after the editor is built. Server error messages are
+passed to EasyMDE's error callback (S051). This is the move specified by
+feature `002-easymde-editor`; see
 [EasyMDE Editor Migration](./easymde-editor-migration.md) (S011).
 
 Feature `003-image-file-upload` specifies that button's behavior in detail:

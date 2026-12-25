@@ -335,6 +335,12 @@ RSpec.describe SearchesController do
   end
 
   describe 'GET #page results' do
+    it 'makes the titles leave the load-more frame' do
+      make_items(21)
+      get :page, params: { q: 'rails', page: 2 }
+      expect(page).to have_css(".search-result-title a[data-turbo-frame='_top']", count: 1)
+    end
+
     it 'returns the second page as a frame without layout', :aggregate_failures do
       make_items(25)
       get :page, params: { q: 'rails', page: 2 }

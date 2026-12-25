@@ -27,6 +27,7 @@ Legend: ✅ covered by the main journey, 🆕 added by the extended specs.
 | S15 | Admin: user list / edit / delete | `/users`, `/user/:id/edit` |
 | S16 | Error pages (403, 404) | — |
 | S17 | Article search (title-bar search form, results) | `/search`, `/search/page` |
+| S18 | Author page (the articles of one user) | `/users/:id`, `/users/:id/page` |
 
 ## 2. Scenarios
 
@@ -69,13 +70,23 @@ A-6 to A-9 need no tab click: the my page opens on the "Account settings" tab.
 | R-6 🆕 | At 375px width the search works from the opened hamburger menu and the page does not scroll horizontally |
 | R-7 🆕 | In the dark theme the results and the highlight stay readable |
 
+### P. Author page (`e2e/author-page.spec.js`) — S18
+
+| ID | Scenario |
+|----|----------|
+| P-1 🆕 | The author name in an article header opens the author page with the account name as the heading and the articles newest first, with date, board and event |
+| P-2 🆕 | A title on the author page opens the article |
+| P-3 🆕 | Private-board and unpublished articles are not shown to a guest or a non-member; the owner additionally sees only the published private-board article |
+| P-4 🆕 | A user with no visible article shows the empty state; a user that does not exist shows the 404 page |
+| P-5 🆕 | With 21+ articles, "Load more" appends the next page on the same screen and the link disappears on the last page |
+
 ### B. Administration (`e2e/admin.spec.js`) — S15
 
 | ID | Scenario |
 |----|----------|
 | B-1 🆕 | A non-admin gets 403 on the user list and the user edit screen; the settings menu is hidden |
 | B-2 🆕 | Admin sees the settings menu and the user list |
-| B-3 🆕 | Admin edits a user (name, admin flag); a malformed e-mail is rejected |
+| B-3 🆕 | Admin edits a user (name, admin flag) and sees the update confirmation message; a malformed e-mail is rejected with no confirmation |
 | B-4 🆕 | Admin deletes a user after the confirmation dialog; the user is gone from the list |
 | B-5 🆕 | Admin creates, edits and deletes an event on the TOP board |
 
@@ -115,6 +126,7 @@ A-6 to A-9 need no tab click: the my page opens on the "Account settings" tab.
 | E-5 🆕 | Image upload in the editor inserts markdown and the image is served |
 | E-6 🆕 | Previous / next navigation between articles |
 | E-7 🆕 | Markdown rendering: code block, list, link, HTML is escaped |
+| E-8 🆕 | Previous / next links share one row in both navigation bars at 1280px: previous at the left edge, next at the right edge |
 
 ### F. Comments and likes (`e2e/comments.spec.js`) — S14
 
@@ -122,4 +134,7 @@ A-6 to A-9 need no tab click: the my page opens on the "Account settings" tab.
 |----|----------|
 | F-1 ✅ | Post / delete a comment, like / unlike (US5) |
 | F-2 🆕 | Empty comment is not posted; HTML in a comment is escaped |
-| F-3 🆕 | A guest and an unrelated user cannot delete comments; the like button sends guests to sign-in |
+| F-3 🆕 | A guest and an unrelated user cannot delete comments |
+| F-4 🆕 | Guests see no like button, only the count |
+| F-5 🆕 | When signed in, the comment name field defaults to the user's name |
+| F-6 🆕 | The liked-users popover shows each name on its own line, with no visible tag text |

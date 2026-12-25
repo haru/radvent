@@ -10,7 +10,8 @@
             %h1.item-show-header-title
               = item.title
             %p.item-show-header-author
-              = item.advent_calendar_item.user_name + t("views.courtesy_title")
+              - slot = item.advent_calendar_item
+              = link_to_if slot.user, "#{slot.user_name}#{t('views.courtesy_title')}", slot.user && user_path(slot.user)
               %small
                 #{t "views.items._content.date_short", month: item.advent_calendar_item.month, day: item.advent_calendar_item.date}
               - if item.id and item.editable_by? current_user

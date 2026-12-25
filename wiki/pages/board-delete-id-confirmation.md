@@ -36,7 +36,7 @@ A new Stimulus controller, `board_delete_confirmation_controller`
 (`input`/`submit` targets, an `expectedId` value), disables the delete button
 by default and enables it only once the typed value matches the board's ID in
 real time — see
-[JavaScript and CSS Asset Pipeline](./javascript-asset-pipeline.md) for where
+[Stimulus Controllers](./stimulus-controllers.md) for where
 it sits among the other controllers (S013). The delete form moved from a
 single-button `button_to` to a `form_with` block, since `button_to` can't
 render an input field alongside its submit button (S013).

@@ -2,11 +2,11 @@
   %p.text-center
     #{t "views.items._navigation.title", title: item.advent_calendar_item.event.title, date: date}
   %div.clearfix
-    %div.pull-left
+    %div.float-start
       - if advent_calendar_item_prev
         #{t "views.day_format", date: advent_calendar_item_prev.date}:
         = link_to advent_calendar_item_prev.item.title, item_path(advent_calendar_item_prev.item.id), class: "alert-link"
-    %div.pull-right
+    %div.float-end
       - if advent_calendar_item_next && advent_calendar_item_next.published?
         #{t "views.day_format", date: advent_calendar_item_next.date}:
         = link_to advent_calendar_item_next.item.title, item_path(advent_calendar_item_next.item.id), class: "alert-link"

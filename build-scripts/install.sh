@@ -3,7 +3,7 @@
 set -e
 
 cd `dirname $0`
-. env.sh
+. ./env.sh
 cd ..
 
 #install Node

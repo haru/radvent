@@ -1,8 +1,8 @@
 ---
 title: Controllers and Routing
 type: component
-sources: [S004, S009, S013, S015, S019, S024, S028, S029, S032, S033]
-updated: 2026-10-25
+sources: [S004, S009, S013, S015, S019, S024, S028, S029, S032, S033, S048]
+updated: 2026-12-25
 ---
 
 # Controllers and Routing
@@ -22,6 +22,8 @@ routes with slug-based access for the main entities (S004):
 - Boards: slug parameter constrained to alphanumeric characters and hyphens
   (S004).
 - Admin routes: `delete 'users/delete/:id'`, `put 'user/:id/update'` (S004).
+- Author page: digits-only `users/:id` routes, declared after `devise_for`;
+  see [Public Author Page](./author-page.md) (S048).
 - Items: both collection and member preview routes, to support live
   Markdown preview before persistence (S004). The collection `POST
   /items/preview` routes to `items#preview_new` (path helper

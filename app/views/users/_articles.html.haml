@@ -1,0 +1,18 @@
+-# One page of an author's articles followed by the load-more frame.
+-# Needs @user, @author_items and @author_next_page.
+%ol.article-list.author-articles-list
+  - @author_items.each do |item|
+    - slot = item.advent_calendar_item
+    %li.article-list-item.author-article
+      %h2.article-list-title.author-article-title
+        = link_to item.title, item_path(item), class: 'stretched-link', data: { turbo_frame: '_top' }
+      .article-list-meta.author-article-meta
+        %span.author-article-date= t('users.show.post_date', year: slot.year, month: slot.month, day: slot.date)
+        %span.author-article-board= other_board_label(slot.event.board)
+        %span.author-article-event= slot.event.title
+- if @author_next_page
+  = turbo_frame_tag "author-articles-page-#{@author_next_page}" do
+    .article-list-more.author-articles-more
+      = link_to user_page_path(@user, page: @author_next_page), class: 'btn btn-outline-secondary' do
+        = t('users.show.load_more')
+        %i.fas.fa-chevron-down.ms-2

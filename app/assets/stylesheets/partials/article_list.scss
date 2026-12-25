@@ -1,0 +1,31 @@
+// Article entry list shared by the search results and the author page.
+.article-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1rem;
+}
+
+.article-list-item {
+  position: relative;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid rgba(128, 128, 128, 0.3);
+}
+
+.article-list-title {
+  font-size: 1.15rem;
+  margin: 0 0 0.25rem;
+  overflow-wrap: anywhere;
+}
+
+.article-list-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  font-size: 0.85rem;
+  opacity: 0.75;
+}
+
+.article-list-more {
+  margin: 1rem 0;
+  text-align: center;
+}

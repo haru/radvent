@@ -1,8 +1,8 @@
 ---
 title: Views and Frontend
 type: component
-sources: [S005, S010, S011, S015, S017, S019, S031, S034, S042]
-updated: 2026-11-11
+sources: [S005, S010, S011, S015, S017, S019, S031, S034, S042, S051]
+updated: 2026-12-25
 ---
 
 # Views and Frontend
@@ -59,18 +59,11 @@ nav dropdown, Markdown rendering, EasyMDE) — see
 
 ## Item authoring UI
 
-Split-pane editor: EasyMDE editor container, a live `#item-preview-content`
-pane that renders Markdown client-side as the user types (no server
-round-trip), and an `#attachment-image-select` section for image attachment
-(S005).
-
-**Planned migration**: feature `002-easymde-editor` retires this split-pane
-design — the `#item-preview-content` pane, the Markdown help modal, and the
-`#attachment-image-select` file-select UI are all slated for removal in
-favor of EasyMDE's built-in preview, side-by-side, fullscreen, and toolbar
-image-upload button. See
-[EasyMDE Editor Migration](./easymde-editor-migration.md) for the full
-decision record (S011).
+The editor is EasyMDE: preview, side-by-side, fullscreen and image upload are
+its own toolbar buttons, and the preview is rendered client-side with `marked`
+and sanitized with `DOMPurify` (S051). This replaced the custom preview pane
+and file-select UI under feature `002-easymde-editor` (S011); see
+[EasyMDE Editor Migration](./easymde-editor-migration.md).
 
 ## Notable UI patterns
 
