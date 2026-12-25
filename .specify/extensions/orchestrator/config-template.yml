@@ -29,6 +29,7 @@
 #   implement: sonnet
 #   review: opus           # used by extension-delegated and built-in review
 #   review-fix: sonnet
+#   commit-message: sonnet # writes the message of the final commit
 
 # -- Review loop --------------------------------------------------------------
 # Number of fix passes after the first review (integer 0..10).

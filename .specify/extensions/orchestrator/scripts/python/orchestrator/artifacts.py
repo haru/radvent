@@ -208,3 +208,35 @@ def validate_analysis(data):
             if not fd.non_empty_str(f.get(field)):
                 errors.append(f"{where}.{field} must be a non-empty string.")
     return errors
+
+
+COMMIT_MESSAGE_FILE = "commit-message.txt"
+
+
+def read_commit_message(path):
+    """Return ``(message, errors)`` for a commit message file written by a phase agent.
+
+    The message is normalized (trailing whitespace removed, at most one blank line in a row).
+    Its first line is the subject and must be non-blank and must not start with ``#``.
+    """
+    try:
+        text = Path(path).read_text(encoding="utf-8")
+    except FileNotFoundError:
+        return None, [f"File not found: {path}"]
+    except (OSError, ValueError) as exc:  # ValueError: not valid UTF-8
+        return None, [f"Cannot read {path}: {exc}"]
+    lines, blank = [], False
+    for line in text.replace("\r\n", "\n").strip().split("\n"):
+        line = line.rstrip()
+        if not line:
+            if not blank and lines:
+                lines.append("")
+            blank = True
+            continue
+        lines.append(line)
+        blank = False
+    if not lines:
+        return None, [f"{Path(path).name} is empty."]
+    if lines[0].startswith("#"):
+        return None, [f"{Path(path).name}: the subject line must not start with '#'."]
+    return "\n".join(lines), []

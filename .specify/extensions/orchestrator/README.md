@@ -3,7 +3,7 @@
 An extension for [GitHub Spec Kit](https://github.com/github/spec-kit) that runs the whole Spec-Driven Development workflow from one command:
 
 ```
-specify → clarify → plan → tasks → analyze (→ fix) → implement → review (→ fix, re-review)
+specify → clarify → plan → tasks → analyze (→ fix) → implement → review (→ fix, re-review) → commit message
 ```
 
 Give it a feature description; get back a spec, a plan, a task list, an implementation and a review that has already been acted on, committed once on a feature branch. You never run the phase commands by hand. The only time it talks to you is the clarify phase, where it asks each open question with a recommended answer and the reason for it.
@@ -49,7 +49,7 @@ What happens:
 1. The helper checks the project (Spec Kit set up, integration, Python, configuration, clean tree) and refuses to start with a clear message if something is wrong. No phase has run at that point.
 2. The phases run one after another, each in its own sub-agent. You see one progress line per step.
 3. If the spec has open questions, you are asked each one, with a recommended answer. The pipeline waits for your answer; nothing is decided for you.
-4. At the end you get the path of `run-summary.md`, the result and the commit hash. The work is committed once on a branch named after the feature directory (for example `001-csv-to-markdown`). Nothing is pushed.
+4. At the end you get the path of `run-summary.md`, the result and the commit hash. The work is committed once on a branch named after the feature directory (for example `001-csv-to-markdown`). Nothing is pushed. A last sub-agent writes the commit message following your project's conventions (its instruction files such as `CLAUDE.md` or `AGENTS.md`, `CONTRIBUTING.md`, or the style of recent commits); if it fails, the orchestrator uses `feat(<feature>): <spec title>`.
 
 A first run, including installation, takes well under 15 minutes of your time; the phases themselves run unattended apart from the clarification questions.
 
@@ -85,7 +85,7 @@ review:
 
 | Setting | Values | Default |
 | --- | --- | --- |
-| `models.specify`, `models.clarify`, `models.plan`, `models.tasks`, `models.analyze`, `models.analyze-fix`, `models.implement`, `models.review`, `models.review-fix` | `opus`, `sonnet`, `haiku`, `fable`, or `inherit` (use the model of the session that started the run) | `specify`, `plan` and `review`: `opus`; others: `sonnet` |
+| `models.specify`, `models.clarify`, `models.plan`, `models.tasks`, `models.analyze`, `models.analyze-fix`, `models.implement`, `models.review`, `models.review-fix`, `models.commit-message` | `opus`, `sonnet`, `haiku`, `fable`, or `inherit` (use the model of the session that started the run) | `specify`, `plan` and `review`: `opus`; others: `sonnet` |
 | `review.max_fix_iterations` | integer 0 to 10; `0` reviews once and never fixes | `2` |
 
 `models.clarify` applies to both clarify sub-agents, and `models.review` to both the review-extension and the built-in review. The list of supported models lives in `extension.yml` (`defaults.supported_models`), not in code.
@@ -94,7 +94,7 @@ The file uses a small YAML subset (nested mappings, comments, quoted strings, in
 
 ```
 Invalid config: models.plan = 'gpt-4': unsupported model (supported: opus, sonnet, haiku, fable, inherit)
-Invalid config: models.planning: unknown phase (valid: specify, clarify, plan, tasks, analyze, analyze-fix, implement, review, review-fix)
+Invalid config: models.planning: unknown phase (valid: specify, clarify, plan, tasks, analyze, analyze-fix, implement, review, review-fix, commit-message)
 ```
 
 The severity threshold for fixes is fixed on purpose: `critical`, `high`, `medium` and `unknown` findings are fixed; `low` and `info` are only reported. Analysis findings are fixed only when `CRITICAL`, once, and analysis is not repeated.

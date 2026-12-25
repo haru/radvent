@@ -77,6 +77,7 @@ def build_values(project, state, entry):
         "previous_review_file": "(none: this is the first review)",
         "fix_targets_file": str(run_dir / f"review-fix-{iteration}-targets.json") if iteration else "",
         "base_commit": state["git"].get("base_commit") or "(no base commit)",
+        "commit_message_file": str(run_dir / art.COMMIT_MESSAGE_FILE),
     }
     if entry["phase"] == "review" and iteration and iteration > 1:
         values["previous_review_file"] = str(run_dir / f"review-{iteration - 1}.json")

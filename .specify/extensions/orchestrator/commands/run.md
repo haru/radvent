@@ -36,7 +36,7 @@ Repeat until a `finalize` or `failed` action is returned:
    1. Read the file `prompt_file` (a path relative to the project root).
    2. Call the `Agent` tool with: `description` = the action's `description`; `prompt` = the exact content of the prompt file; and `model` = the action's `model` **unless it is `null`, in which case omit the `model` parameter**. Use the general-purpose agent type.
    3. When the agent returns, whatever it said, run `HELPER record --run <run_id> --step <step_id>`.
-   4. Print one progress line: `✓ <step_id> (<model or inherit>)` when `ok` is true, otherwise `✗ <step_id>: <error>`. If the record result has a `fallback` key, add that the built-in review will run instead. Then continue the loop. Do not retry a failed step yourself; the helper decides.
+   4. Print one progress line: `✓ <step_id> (<model or inherit>)` when `ok` is true, otherwise `✗ <step_id>: <error>`. If the record result has a `note` key, print it as well (for example, that the built-in review will run instead). Then continue the loop. Do not retry a failed step yourself; the helper decides.
 3. **`ask`** (clarification questions for the developer)
    1. Read `questions_file` (JSON with `questions`).
    2. Ask the questions **one at a time, in order**. For each question:

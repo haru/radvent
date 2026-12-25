@@ -14,6 +14,9 @@ from . import state as st
 
 # Step statuses that count as finished.
 DONE = ("succeeded", "skipped")
+# The step that writes the commit message. Its failure does not fail the run: the helper
+# then falls back to its own message.
+COMMIT_STEP = "commit-message"
 
 
 class MachineError(Exception):
@@ -120,7 +123,12 @@ def _plan_next(project, state):
         st.set_phase_status(state, entry["id"], "skipped")
     if not _is_done(state, "implement"):
         return need("implement", "implement", "main")
-    return _plan_review(project, state)
+    kind, value = _plan_review(project, state)
+    if kind == "finalize" and state["git"]["enabled"]:
+        entry = st.get_phase(state, COMMIT_STEP)
+        if entry is None or entry["status"] not in DONE + ("failed",):
+            return need(COMMIT_STEP, COMMIT_STEP, "main")
+    return kind, value
 
 
 def _plan_review(project, state):
@@ -190,6 +198,8 @@ def _clear_outputs(project, state, entry):
         names.append(f"{run}/analysis.json")
     elif entry["phase"] == "clarify" and entry["step"] == "ask":
         names.append(f"{run}/clarify-questions.json")
+    elif entry["phase"] == COMMIT_STEP:
+        names.append(f"{run}/{art.COMMIT_MESSAGE_FILE}")
     for rel in names:
         try:
             (Path(project) / rel).unlink()
@@ -270,6 +280,11 @@ def _fail_step(project, state, entry, reason):
     if entry["phase"] == "review" and entry["step"] == "extension":
         st.save_state(project, state)
         result["fallback"] = f"review-{entry['iteration']}-builtin"
+        result["note"] = "The built-in review will run instead."
+    elif entry["phase"] == COMMIT_STEP:
+        st.save_state(project, state)
+        result["fallback"] = "default-commit-message"
+        result["note"] = "The orchestrator's default commit message will be used."
     else:
         _mark_run_failed(project, state, entry["phase"], entry["id"], reason)
     return result
@@ -364,6 +379,8 @@ def _verify(project, state, entry):
             return errors
         (run / f"review-{n}.json").write_text(json.dumps(normalized, indent=2) + "\n", encoding="utf-8")
         return []
+    if phase == COMMIT_STEP:
+        return art.read_commit_message(run / art.COMMIT_MESSAGE_FILE)[1]
     return []
 
 
@@ -381,6 +398,8 @@ def _expected_artifacts(state, entry):
         return [f"{run}/analysis.json"]
     if phase == "review":
         return [f"{run}/review-{entry['iteration']}.json"]
+    if phase == COMMIT_STEP:
+        return [f"{run}/{art.COMMIT_MESSAGE_FILE}"]
     return []
 
 

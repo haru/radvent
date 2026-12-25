@@ -50,5 +50,6 @@ defaults:
     implement: sonnet
     review: opus
     review-fix: sonnet
+    commit-message: sonnet
   review:
     max_fix_iterations: 2

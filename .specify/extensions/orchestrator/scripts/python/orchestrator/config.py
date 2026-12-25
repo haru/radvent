@@ -5,7 +5,7 @@ from pathlib import Path
 
 PHASE_KEYS = (
     "specify", "clarify", "plan", "tasks", "analyze",
-    "analyze-fix", "implement", "review", "review-fix",
+    "analyze-fix", "implement", "review", "review-fix", "commit-message",
 )
 USER_CONFIG_REL = Path(".specify") / "extensions" / "orchestrator" / "orchestrator-config.yml"
 CONFIG_NAME = "orchestrator-config.yml"
