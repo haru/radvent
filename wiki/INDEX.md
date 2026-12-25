@@ -41,6 +41,7 @@ page files, not here.
 - [Board Member Search (Incremental Candidates)](pages/board-member-search.md) — HTML-fragment search endpoint, `!`-escaped LIKE, per-user rate limit, `user_id` picking, abortable Stimulus client, and the accepted email exposure (ADR-0014)
 - [My Posts Listing on My Page](pages/my-posts-listing.md) — tabbed My Page (settings tab first, always selected), Ruby-side `visible?` filter, `post_status` link targets, load-more via `GET /my_posts`
 - [Article Search from the Title Bar](pages/article-search.md) — `Item.search_readable` (LIKE on title/body, AND keywords), Ruby-side `visible?` + `published?`, 20-per-page Turbo Frame paging, IP rate limit, escaped `mark` highlighting (ADR-0015)
+- [Public Author Page](pages/author-page.md) — guest-visible `/users/:id` article list, shared readability with search, and the accepted account-name exposure (ADR-0016)
 - [E2E Tests with Playwright (Dedicated Rails Environment)](pages/e2e-testing.md) — `e2e` env on port 4500, per-run SQLite reset, one-command runner, Chromium via the devcontainer (ADR-0013)
 
 ## howto

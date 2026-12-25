@@ -120,18 +120,18 @@ RSpec.describe Item, '.search_readable' do
     expect(search('rails')).to eq([item.id])
   end
 
-  it 'skips orphaned data whose event no longer exists' do
+  it 'raises for orphaned data whose event no longer exists' do
     gone = make_event
     make_item(target_event: gone)
     Event.where(id: gone.id).delete_all
-    expect(search('title')).to be_empty
+    expect { search('title') }.to raise_error(NoMethodError)
   end
 
-  it 'skips orphaned data whose board no longer exists' do
+  it 'raises for orphaned data whose board no longer exists' do
     gone = create(:board, :public_user)
     make_item(target_event: make_event(board: gone))
     Board.where(id: gone.id).delete_all
-    expect(search('title')).to be_empty
+    expect { search('title') }.to raise_error(NoMethodError)
   end
 
   it 'does not query per matched item' do
@@ -152,6 +152,12 @@ RSpec.describe Item, '.search_readable' do
       baseline = queries.call
       3.times { |i| make_item(date: i + 4, target_event: private_event) }
       expect(queries.call).to be <= baseline
+    end
+  end
+
+  it_behaves_like 'a query agreeing with Item#readable?' do
+    def query_ids(viewer)
+      search('title', user: viewer)
     end
   end
 
@@ -193,10 +199,6 @@ RSpec.describe Item, '.search_readable' do
     %i[public protected].each do |vis|
       context "when the board is #{vis}" do
         let(:visibility) { vis }
-
-        it 'matches Item#readable? for every role' do
-          expect(found_by_roles(all_roles)).to eq(all_roles.map { |r| world[:item].readable?(r && world[r]) })
-        end
 
         it 'returns the item to every role, as a visible board must' do
           expect(found_by_roles(all_roles)).to all(be true)

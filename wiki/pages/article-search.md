@@ -1,8 +1,8 @@
 ---
 title: Article Search from the Title Bar
 type: decision
-sources: [S044, S045]
-updated: 2026-11-13
+sources: [S044, S045, S047]
+updated: 2026-12-25
 ---
 
 # Article Search from the Title Bar
@@ -32,6 +32,10 @@ slot link are loaded for matches (`inverse_of: :item` on `belongs_to
 of readable ids, so hidden articles never show in the count. Same reasoning as
 [My Posts Listing](./my-posts-listing.md) (S044, S045).
 
+The readability and ordering method is shared with the
+[Public Author Page](./author-page.md), and a shared spec example compares both
+queries with `#readable?` (S047).
+
 **Rejected**: full-text index or search gem; SQL visibility rewrite (S045).
 
 ## Paging, limits, display
@@ -49,7 +53,8 @@ wraps the longest keyword match in `mark` (S044, S045). Decision
 recorded in ADR-0015 (S045).
 
 Known failure modes, kept explicit on purpose (S045): a slot whose date does not
-exist in its month raises `Date::Error` and fails every search matching it; an
+exist in its month raises `Date::Error` and fails every search matching it, and
+so does an orphaned item (slot, event or board gone), which is not skipped (S047); an
 item deleted between the id query and the page query raises `KeyError`; DB
 case folding and Ruby's differ on non-ASCII text, so a hit may show no
 highlight.

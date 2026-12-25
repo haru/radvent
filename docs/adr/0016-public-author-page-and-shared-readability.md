@@ -27,6 +27,10 @@ Until now account names were not reachable by numeric id.
   so the name of a deleted user is shown as plain text.
 - `Item.authored_readable` and `Item.search_readable` share one private
   method for the readability check and the ordering (the approach of ADR-0015).
+  They also share the paging concern `ItemIdPaging`.
+- Orphaned items (slot, event or board row missing) are broken data: they are
+  not filtered out, so a query that reaches one fails with a 500. Deletes made
+  through the app cascade, so normal use does not create them.
 
 ## Consequences
 

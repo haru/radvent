@@ -21,13 +21,14 @@ class Item < ApplicationRecord
   # Returns the ids of the items matching all keywords that the user may read, newest publish date first.
   #
   # Each keyword must appear (case-insensitively, as plain text) in the title or the body. Readability and
-  # ordering are decided by .readable_ids, which also leaves out items whose event or board no longer exists.
+  # ordering are decided by .readable_ids.
   #
   # @param keywords [Array<String>] non-empty list of non-blank keywords, all of which must match
   # @param user [User, nil] the viewer, nil for a guest
   # @return [Array<Integer>] item ids ordered by publish date, then id, both descending
   # @raise [ArgumentError] when keywords is empty or contains a blank keyword (never returns every item)
   # @raise [Date::Error] when a matched slot has a date that does not exist in its event's month
+  # @raise [NoMethodError] when the slot, event or board of a matched item no longer exists
   def self.search_readable(keywords, user)
     require_keywords!(keywords)
     readable_ids(keyword_matches(keywords), user)
@@ -36,13 +37,13 @@ class Item < ApplicationRecord
   # Returns the ids of the items written on the author's slots that the viewer may read, newest publish
   # date first.
   #
-  # The author is identified by the slot's account, never by its display name. Items whose event or board
-  # no longer exists are left out (see .readable_ids).
+  # The author is identified by the slot's account, never by its display name.
   #
   # @param author [User] the account that owns the slots
   # @param viewer [User, nil] the viewer, nil for a guest
   # @return [Array<Integer>] item ids ordered by publish date, then id, both descending
   # @raise [Date::Error] when a matched slot has a date that does not exist in its event's month
+  # @raise [NoMethodError] when the event or board of a matched slot no longer exists
   def self.authored_readable(author, viewer)
     scope = joins(:advent_calendar_item).where(advent_calendar_items: { user_id: author.id })
     readable_ids(scope, viewer)
@@ -55,18 +56,17 @@ class Item < ApplicationRecord
   # equivalent to #readable? by hand; the specs of .search_readable and .authored_readable check that for
   # every role. Item rows are loaded with only +id+ and the slot id (no title or body).
   #
-  # Orphaned items (slot, event or board no longer exists) are dropped by an inner join, so callers do not
-  # have to exclude them.
+  # Orphaned items (slot, event or board no longer exists) are broken data and are not skipped: they raise.
   #
-  # @param scope [ActiveRecord::Relation] the candidate items
+  # @param scope [ActiveRecord::Relation] the candidate items: an Item relation narrowed only by +where+ and
+  #   +joins+, because this method adds its own +select+ and +preload+
   # @param user [User, nil] the viewer, nil for a guest
   # @return [Array<Integer>] item ids ordered by publish date, then id, both descending
   # @raise [Date::Error] when a slot has a date that does not exist in its event month
+  # @raise [NoMethodError] when a slot, event or board no longer exists
   def self.readable_ids(scope, user)
     visible = Hash.new { |hash, board| hash[board] = board.visible?(user) }.compare_by_identity
-    items = scope.joins(advent_calendar_item: { event: :board })
-                 .select(:id, :advent_calendar_item_id)
-                 .preload(advent_calendar_item: { event: :board })
+    items = scope.select(:id, :advent_calendar_item_id).preload(advent_calendar_item: { event: :board })
     readable = items.select { |item| readable_slot?(item.advent_calendar_item, visible) }
     readable.sort_by { |item| publish_sort_key(item) }.reverse.map(&:id)
   end

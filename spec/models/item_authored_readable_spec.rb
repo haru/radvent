@@ -59,32 +59,23 @@ RSpec.describe Item, '.authored_readable' do
     expect(authored).to eq([same_day.id, first.id, older_month.id, older_year.id])
   end
 
-  it 'skips orphaned data whose event no longer exists' do
+  it 'raises for orphaned data whose event no longer exists' do
     gone = make_event
     make_item(target_event: gone)
     Event.where(id: gone.id).delete_all
-    expect(authored).to be_empty
+    expect { authored }.to raise_error(NoMethodError)
   end
 
-  it 'skips orphaned data whose board no longer exists' do
+  it 'raises for orphaned data whose board no longer exists' do
     gone = create(:board, :public_user)
     make_item(target_event: make_event(board: gone))
     Board.where(id: gone.id).delete_all
-    expect(authored).to be_empty
+    expect { authored }.to raise_error(NoMethodError)
   end
 
-  %i[public protected private].each do |visibility|
-    context "with a #{visibility} board" do
-      let(:member) { create(:user) }
-      let(:board) { create(:board, :"#{visibility}_user") }
-      let(:viewers) { [nil, create(:user), member, author, create(:user, admin: true), board.owner] }
-
-      before { create(:board_membership, board: board, user: member) }
-
-      it 'matches Item#readable? for every role' do
-        item = make_item(target_event: make_event(board: board))
-        expect(viewers.map { |v| authored(v).include?(item.id) }).to eq(viewers.map { |v| item.readable?(v) })
-      end
+  it_behaves_like 'a query agreeing with Item#readable?' do
+    def query_ids(viewer)
+      authored(viewer)
     end
   end
 end

@@ -44,6 +44,7 @@ Devise.configure_warden!
 # Dir[Rails.root.join("spec/support/**/*.rb")].each { |f| require f }
 require Rails.root.join('spec/support/board_item_world')
 require Rails.root.join('spec/support/breadcrumb_helpers')
+require Rails.root.join('spec/support/readability_parity')
 
 # Checks for pending migrations before tests are run.
 # If you are not using ActiveRecord, you can remove this line.

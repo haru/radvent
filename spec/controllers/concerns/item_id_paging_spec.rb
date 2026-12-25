@@ -45,6 +45,12 @@ RSpec.describe ItemIdPaging do
     expect(load_page(make_ids(2), 3)).to eq([[], nil])
   end
 
+  it 'raises ArgumentError for a page that is not a positive integer', :aggregate_failures do
+    [0, -1, nil, '1'].each do |page|
+      expect { load_page([], page) }.to raise_error(ArgumentError)
+    end
+  end
+
   it 'raises KeyError for an id that no longer exists' do
     expect { load_page([Item.maximum(:id).to_i + 1], 1) }.to raise_error(KeyError)
   end
