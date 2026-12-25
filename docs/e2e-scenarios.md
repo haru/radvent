@@ -122,4 +122,7 @@ A-6 to A-9 need no tab click: the my page opens on the "Account settings" tab.
 |----|----------|
 | F-1 ✅ | Post / delete a comment, like / unlike (US5) |
 | F-2 🆕 | Empty comment is not posted; HTML in a comment is escaped |
-| F-3 🆕 | A guest and an unrelated user cannot delete comments; the like button sends guests to sign-in |
+| F-3 🆕 | A guest and an unrelated user cannot delete comments |
+| F-4 🆕 | Guests see no like button, only the count |
+| F-5 🆕 | When signed in, the comment name field defaults to the user's name |
+| F-6 🆕 | The liked-users popover shows each name on its own line, with no visible tag text |

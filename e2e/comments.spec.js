@@ -84,4 +84,26 @@ test.describe.serial('コメントといいねの権限', () => {
     await page.goto(itemPath)
     await expect(page.getByLabel('お名前を入力してください')).toHaveValue(accounts.bob.name)
   })
+
+  test('F-6 いいねした人のポップアップは、名前が1行ずつ表示されタグ文字が見えない', async ({ browser }) => {
+    const bob = await openAs(browser, accounts.bob)
+    const carol = await openAs(browser, accounts.carol)
+    for (const [viewer, count] of [[bob, '1'], [carol, '2']]) {
+      await viewer.page.goto(itemPath)
+      await viewer.page.locator('#like-button').click()
+      await expect(viewer.page.locator('#like-button')).toHaveText(count)
+    }
+    const expectPopover = async (page) => {
+      await page.locator('a.like-count').focus()
+      const body = page.locator('.popover-body')
+      await expect(body).toContainText(accounts.bob.name)
+      await expect(body).toContainText(accounts.carol.name)
+      await expect(body.locator('br')).toHaveCount(1)
+      await expect(body).not.toContainText('<br')
+    }
+    // First check: the like area replaced in place by Turbo Stream. Second: a fresh page load.
+    await expectPopover(carol.page)
+    await carol.page.reload()
+    await expectPopover(carol.page)
+  })
 })
