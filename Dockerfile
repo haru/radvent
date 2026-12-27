@@ -1,4 +1,4 @@
-FROM ruby:4.0
+FROM ruby:4.1
 LABEL maintainer="Haruyuki Iida"
 
 RUN apt-get update \
