@@ -12,7 +12,7 @@ RSpec.describe AttachmentsController do
     let(:item) { create(:item, advent_calendar_item: advent_calendar_item) }
     let(:image_file) do
       Rack::Test::UploadedFile.new(
-        Rails.root.join('spec/fixtures/files/test.jpg').to_s,
+        file_fixture('test.jpg').to_s,
         'image/jpeg'
       )
     end
