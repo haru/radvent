@@ -74,23 +74,16 @@ test.describe.serial('アカウント', () => {
     expect(notices[0]).toBe(notices[1])
   })
 
-  test('A-6 マイページ: 現在のパスワードなしでは名前を変更できない', async ({ browser }) => {
+  test('A-6 マイページ: パスワード欄を空のままで名前を変更できる', async ({ browser }) => {
     const { page } = await openAs(browser, accounts.dave)
     await page.goto('/users/edit')
     await page.getByLabel('名前').fill('e2e-dave-renamed')
     await updateButton(page).click()
-    await expect(page.locator('.alert-danger')).toBeVisible()
-    await page.goto('/')
-    await expect(userMenu(page)).toHaveText(accounts.dave.name)
-
-    await page.goto('/users/edit')
-    await page.getByLabel('名前').fill('e2e-dave-renamed')
-    await page.getByLabel('現在のパスワード').fill(accounts.dave.password)
-    await updateButton(page).click()
     await expect(userMenu(page)).toHaveText('e2e-dave-renamed')
+
+    // Restore the name the same way; A-7 relies on the original password being unchanged.
     await page.goto('/users/edit')
     await page.getByLabel('名前').fill(accounts.dave.name)
-    await page.getByLabel('現在のパスワード').fill(accounts.dave.password)
     await updateButton(page).click()
     await expect(userMenu(page)).toHaveText(accounts.dave.name)
   })

@@ -82,6 +82,8 @@ test.describe.serial('マイページ', () => {
     const { page } = await openAs(browser, accounts.bob)
     await page.goto('/users/edit')
     await page.getByLabel('名前').fill('e2e-bob-renamed')
+    await page.locator('#user_password').fill('new-password-1')
+    await page.locator('#user_password_confirmation').fill('new-password-1')
     await page.getByLabel('現在のパスワード').fill('wrong-password')
     await page.locator('form[action="/users"] input[type=submit]').click()
     await expect(page.locator('.alert-danger')).toBeVisible()

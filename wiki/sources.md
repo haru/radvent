@@ -57,6 +57,7 @@ Sources are immutable inputs — the wiki never edits them.
 | S050 | app/javascript/controllers/index.js | file | 2026-12-25 | 2026-12-25 | stimulus-controllers.md, javascript-asset-pipeline.md |
 | S051 | app/javascript/controllers/editor_controller.js | file | 2026-12-25 | 2026-12-25 | javascript-asset-pipeline.md, easymde-editor-migration.md, views-and-frontend.md, stimulus-controllers.md |
 | S052 | docs/e2e-scenarios.md | file | 2026-12-25 | 2026-12-25 | e2e-scenario-design.md, e2e-testing.md |
+| S053 | docs/adr/0017-require-current-password-only-to-change-password.md | file | 2026-12-25 | 2026-12-25 | theme-switch.md |
 
 Note: domain-model.md exceeded the 600-word split threshold after S015's
 update; its Authorization section was split into authorization.md (S002,

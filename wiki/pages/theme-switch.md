@@ -1,8 +1,8 @@
 ---
 title: Manual Theme Selection (Light/Dark/System)
 type: decision
-sources: [S015, S016, S017]
-updated: 2026-09-17
+sources: [S015, S016, S017, S053]
+updated: 2026-12-25
 ---
 
 # Manual Theme Selection (Light/Dark/System)
@@ -27,10 +27,13 @@ JSON `settings` column (YAGNI — theme is the only setting today) (S015).
 added there. Saving goes through a **new, separate** lightweight endpoint
 (`PATCH /theme` → `ThemesController#update`) rather than Devise's own
 registration-update form — see
-[Controllers and Routing](./controllers-and-routing.md) (S015). Devise's form
-requires `current_password` for any update, which is incompatible with
+[Controllers and Routing](./controllers-and-routing.md) (S015). At the time, Devise's
+form required `current_password` for any update, which was incompatible with
 selecting a theme and having it reflected immediately; theme changes aren't
-sensitive enough to justify that friction (S015). Rejected: overriding
+sensitive enough to justify that friction (S015). Since feature 033 the
+current password is required only to change the password (see
+[ADR-0017](../../docs/adr/0017-require-current-password-only-to-change-password.md))
+(S053), but the separate theme endpoint remains. Rejected: overriding
 Devise's `RegistrationsController` to accept theme changes on the same form
 (would bypass or complicate the `current_password` requirement) (S015).
 

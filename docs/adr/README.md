@@ -23,3 +23,4 @@ unchanged.
 | [0014](0014-show-user-email-in-board-member-search.md) | Show user email addresses in the board member search | Accepted |
 | [0015](0015-article-search-with-like-and-ruby-side-readability.md) | Article search with LIKE and a Ruby-side readability check | Accepted |
 | [0016](0016-public-author-page-and-shared-readability.md) | Public author page and shared readability check | Accepted |
+| [0017](0017-require-current-password-only-to-change-password.md) | Require the current password only to change the password | Accepted |

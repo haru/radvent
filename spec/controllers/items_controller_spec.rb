@@ -32,14 +32,21 @@ RSpec.describe ItemsController do
 
     it 'links the slot display name to the author page of its account' do
       get :show, params: { id: advent_calendar_item.item.id }
-      expect(page).to have_css(".item-show-header-author a[href='/users/#{user.id}']", exact_text: label)
+      expect(page).to have_css(".item-show-header-author a.item-show-header-author-link[href='/users/#{user.id}']",
+                               exact_text: label)
+    end
+
+    it 'does not style the edit button as the author link', :aggregate_failures do
+      get :show, params: { id: advent_calendar_item.item.id }
+      expect(page).to have_css('.item-show-header-edit a')
+      expect(page).to have_no_css('.item-show-header-edit a.item-show-header-author-link')
     end
 
     it 'shows plain text when the slot has no account', :aggregate_failures do
       advent_calendar_item.update_column(:user_id, nil) # rubocop:disable Rails/SkipsModelValidations
       get :show, params: { id: advent_calendar_item.item.id }
       expect(page).to have_css('.item-show-header-author', text: label)
-      expect(page).to have_no_css('.item-show-header-author a[href^="/users/"]')
+      expect(page).to have_no_css('.item-show-header-author a[href^="/users/"], .item-show-header-author-link')
     end
 
     it 'shows plain text when the account of the slot has been deleted', :aggregate_failures do
@@ -47,7 +54,7 @@ RSpec.describe ItemsController do
       sign_out :user
       get :show, params: { id: advent_calendar_item.item.id }
       expect(page).to have_css('.item-show-header-author', text: label)
-      expect(page).to have_no_css('.item-show-header-author a[href^="/users/"]')
+      expect(page).to have_no_css('.item-show-header-author a[href^="/users/"], .item-show-header-author-link')
     end
   end
 
@@ -540,13 +547,17 @@ RSpec.describe ItemsController do
     #
     # @return [AdventCalendarItem]
     def invisible_slot
-      @invisible_slot ||= begin
-        board = create(:board, :private_user, owner: slot_owner)
-        event = create(:event, board: board, name: 'auth-item-private', title: 'Auth Item Private',
-                               start_date: '2015-12-01', end_date: '2015-12-25', created_by: slot_owner,
-                               updated_by: slot_owner)
-        create(:advent_calendar_item, event: event, user: slot_owner, date: 6)
-      end
+      @invisible_slot ||= create(:advent_calendar_item, event: create_invisible_event, user: slot_owner, date: 6)
+    end
+
+    # Creates an event on a board the requester cannot see.
+    #
+    # @return [Event]
+    def create_invisible_event
+      board = create(:board, :private_user, owner: slot_owner)
+      create(:event, board: board, name: 'auth-item-private', title: 'Auth Item Private',
+                     start_date: '2015-12-01', end_date: '2015-12-25', created_by: slot_owner,
+                     updated_by: slot_owner)
     end
 
     # Builds the article attributes posted to create and update.
@@ -718,9 +729,8 @@ RSpec.describe ItemsController do
       # @param slot_id [Integer] the advent calendar item id sent in the request
       # @return [void]
       def patch_article_to(item, slot_id)
-        patch :update, params: { id: item,
-                                 item: article_attributes(slot_id, title: 'updated title',
-                                                                   body: 'updated body') }
+        attributes = article_attributes(slot_id, title: 'updated title', body: 'updated body')
+        patch :update, params: { id: item, item: attributes }
       end
 
       it 'keeps the article on the original slot when another own slot is given', :aggregate_failures do

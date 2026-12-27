@@ -2,7 +2,7 @@
 
 FactoryBot.define do
   factory :attachment do
-    image { Rack::Test::UploadedFile.new(Rails.root.join('spec/fixtures/files/test.jpg').to_s, 'image/jpeg') }
+    image { Rack::Test::UploadedFile.new(file_fixture('test.jpg').to_s, 'image/jpeg') }
     advent_calendar_item
 
     # An image uploaded before access control existed: the file lives only under public/uploads.
