@@ -1321,9 +1321,9 @@ marked@^4.1.0:
   integrity sha512-PRsaiG84bK+AMvxziE/lCFss8juXjNaWzVbN5tXAm4XjeaS9NAHhop+PjQxz2A9h8Q4M/xGmzP8vqNwy6JeK0A==
 
 mdb-ui-kit@^9.3.0:
-  version "9.3.0"
-  resolved "https://registry.npmjs.org/mdb-ui-kit/-/mdb-ui-kit-9.3.0.tgz"
-  integrity sha512-J3hgn9a+7/M8nXvz7AcamQr4LJ+MfZQBw346HTxHMn3P99vrKna3BDpB1FyQmrSp6IoHAQ8HZh6psBYPh18g2g==
+  version "9.4.0"
+  resolved "https://registry.yarnpkg.com/mdb-ui-kit/-/mdb-ui-kit-9.4.0.tgz#d16652eb03966b4edd23420593ffc2d9cba706f1"
+  integrity sha512-q3ULC1RwzARrAGEvHTYvsax4phLFi5d+uAzXsP43LvWqtErUjaa8P+n3V5Tvzd5vqF9lBLsLsCfdi4B4mNT+Mw==
 
 minimatch@^11.0.5:
   version "11.0.18"
