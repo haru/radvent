@@ -958,9 +958,9 @@ cssdb@^8.12.0:
   integrity sha512-PEs3M37NKHUDIyMHRv82LYKHudUhBSyDbK83yfZwtwxGauKuvE4Lvaf3e2IDu00PS91pX/QH37hEaTfZufFo5g==
 
 dayjs@^1.11.21:
-  version "1.11.21"
-  resolved "https://registry.npmjs.org/dayjs/-/dayjs-1.11.21.tgz"
-  integrity sha512-98IT+HOahAisibz/yjKbzuOBwYcjJ7BCLPzARyHiyEBmRz4fatF+KPJszEHXsGYjUG234aH/cOjW1wwTbKUZlA==
+  version "1.11.23"
+  resolved "https://registry.yarnpkg.com/dayjs/-/dayjs-1.11.23.tgz#b0a363506dde5f36cf5075e42ebe8115165a8c79"
+  integrity sha512-QDTCU0M0MxR3hQfnlDJfwekQiaanm1ubOD231u73WBckQ/fsamwRLiE2GBz6D3a/xF1NgfiDLJjXBa1hYOYTtQ==
 
 debug@^4.3.1, debug@^4.3.2:
   version "4.4.3"
@@ -981,7 +981,7 @@ dependency-graph@^1.0.0:
 
 diff-dom@5.2.1:
   version "5.2.1"
-  resolved "https://registry.npmjs.org/diff-dom/-/diff-dom-5.2.1.tgz"
+  resolved "https://registry.yarnpkg.com/diff-dom/-/diff-dom-5.2.1.tgz#4b299744f144da8708f273d0a6fb7d4942b4745c"
   integrity sha512-G6WquwIa/XOxiYDYRMxfJj+c+a6LXMv7zgXoAQ3eRjTYkc8Lc4Aq97krTu/B15r243FR7dyeSxDenzKtO6sbfA==
 
 dompurify@^3.5.0:
@@ -1811,9 +1811,9 @@ shebang-regex@^3.0.0:
   integrity sha512-7++dFhtcx3353uBaq8DDR4NuxBetBzC7ZQOhmTQInHEd6bSrXdiEyzCvG07Z44UYdLShWUyXt5M/yhz8ekcb1A==
 
 simple-datatables@^10.3.0:
-  version "10.3.0"
-  resolved "https://registry.npmjs.org/simple-datatables/-/simple-datatables-10.3.0.tgz"
-  integrity sha512-/9XcZ/AzZWYNMTTwUcUqsNhZXD1KIHg4tWCUhRx5qPDOnRVG2gNdRDR1euNTCbQxfAypu78ucgWc/BOMFfuxAQ==
+  version "10.4.0"
+  resolved "https://registry.yarnpkg.com/simple-datatables/-/simple-datatables-10.4.0.tgz#37defbff8322a51b4f50402f0ba18b099ce8d4e8"
+  integrity sha512-GV42SHgfnrl/oq/J1l1p0lmYgdnZSKJ5sURd4GmtJeq7LdGncLDlzxpmmcfjGICg+LjFHpQU4DiVYS+bK2HQbA==
   dependencies:
     dayjs "^1.11.21"
     diff-dom "5.2.1"
