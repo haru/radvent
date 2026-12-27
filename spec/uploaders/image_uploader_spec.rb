@@ -8,7 +8,7 @@ RSpec.describe ImageUploader do
 
   def upload_file(filename, content_type)
     Rack::Test::UploadedFile.new(
-      Rails.root.join("spec/fixtures/files/#{filename}").to_s,
+      file_fixture(filename).to_s,
       content_type
     )
   end
