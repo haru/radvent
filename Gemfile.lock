@@ -82,7 +82,7 @@ GEM
     bcrypt (3.1.22)
     bigdecimal (4.1.4)
     bindex (0.8.1)
-    bootsnap (1.27.1)
+    bootsnap (1.27.2)
       msgpack (~> 1.5)
     bootstrap_form (5.6.1)
       actionpack (>= 7.2)
